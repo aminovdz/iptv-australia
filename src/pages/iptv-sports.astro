@@ -1,149 +1,168 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import StickyHeader from '../components/StickyHeader.astro';
-import Hero from '../components/Hero.astro';
-import FeatureGrid from '../components/FeatureGrid.astro';
-import PricingCard from '../components/PricingCard.astro';
-import ReferralBanner from '../components/ReferralBanner.astro';
-import UserReviewsSection from '../components/UserReviewsSection.astro';
-import ProcessSteps from '../components/ProcessSteps.astro';
-import SupportedDevices from '../components/SupportedDevices.astro';
 import LiveScores from '../components/LiveScores.astro';
-import CitiesList from '../components/CitiesList.astro';
-import ContactForm from '../components/ContactForm.astro';
 import FAQSection from '../components/FAQSection.astro';
 import CTASection from '../components/CTASection.astro';
 import Footer from '../components/Footer.astro';
-
-// Interactive Conversion & Retention Popups (24h localStorage Capped)
-import ExitPopup from '../components/ExitPopup.astro';
-import SocialPopup from '../components/SocialPopup.astro';
-import GroupsPopup from '../components/GroupsPopup.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 
+import { Trophy, Clock, Zap, CheckCircle2, ArrowRight, MessageCircle } from 'lucide-astro';
+
 const currentYear = new Date().getFullYear();
+const whatsappTrialUrl = "https://wa.me/213550592200?text=G%27day%21+I+want+a+24h+free+trial+for+AU+IPTV+Sports+%28NRL%2FAFL%2FEPL%29.";
+
+const sportsFaqs = [
+  {
+    question: "Can I watch every live AFL and NRL match on AU IPTV?",
+    answer: "Yes. Every regular-season round, NRL State of Origin clash, AFL Finals fixture, and both Grand Finals are included in native 50/60FPS HD and 4K quality with zero blackout restrictions."
+  },
+  {
+    question: "Does AU IPTV include UFC Pay-Per-View and boxing main events?",
+    answer: "Yes. Major UFC numbered PPV fight cards, Australian championship boxing, and WWE Premium Live Events are included in every active subscription with zero extra $60 AUD per-event fees."
+  },
+  {
+    question: "How far behind live TV is AU IPTV during footy games?",
+    answer: "Because AU IPTV ingests streams through low-latency Sydney and Melbourne nodes, delay is typically under 15 seconds behind broadcast — up to 35 seconds faster than standard browser-based streaming apps."
+  },
+  {
+    question: "How does 7-day catch-up work for 3:00 AM Premier League games?",
+    answer: "Every major football and motorsport channel stores the last 7 days of broadcasts on our servers. Open the EPG guide over morning coffee, select last night's EPL or Champions League match, and watch spoiler-free from kickoff."
+  }
+];
 ---
 
 <Layout
-  title={`Best IPTV Australia for Sports ${currentYear} — Live NRL, AFL, EPL & PPV in 4K 60FPS`}
-  description="Watch every NRL match, AFL Grand Final, Ashes cricket, and Premier League fixture in native 4K 60FPS. Zero buffering with Anti-Freeze 9.8™ and 7-day breakfast catch-up."
+  title={`IPTV Sports Australia ${currentYear} — Live NRL, AFL, Cricket & EPL in 4K 60FPS`}
+  description="Watch every NRL, AFL, Ashes Cricket, Premier League, F1, and UFC PPV event live in 4K 60FPS. Domestic Australian servers with 7-day catch-up from $7.50 AUD/mo."
   keywords={[
     'iptv sports australia',
+    'afl iptv',
+    'iptv afl',
+    'nrl iptv',
     'watch nrl live stream',
-    'afl iptv stream',
     'cricket live stream iptv',
     'epl iptv australia',
-    'sports streaming alternative australia',
-    'live pay per view iptv',
-    `best sports iptv ${currentYear}`
+    'iptv with ppv'
   ]}
   canonicalURL="https://au-iptv.net/iptv-sports/"
 >
-  <!-- Sticky Global Navigation -->
-  <StickyHeader currentPath="/iptv-sports" />
+  <StickyHeader currentPath="/iptv-sports/" />
 
-  <!-- Main Content Sequence (Strict Required Order) -->
   <main id="main-content" class="flex-1 flex flex-col">
-    <!-- 1. Hero Conversion Section (Tuned for Aussie Sports) -->
-    <Hero
-      headline="AU IPTV Sports — Every NRL, AFL & Cricket Match in 4K 60FPS"
-      subheadline="Why pay $120+ AUD every month across 4 different streaming apps just to watch your home footy and European football? AU IPTV consolidates all Aussie and global sports into a single 4K broadcast feed with Anti-Freeze 9.8™ and 7-day breakfast catch-up from only $7.50 AUD per month."
-    />
+    <!-- Sports Hero -->
+    <section class="relative pt-14 pb-12 bg-gradient-to-b from-[#060609] via-[#0B0D14] to-[#060609] border-b border-white/[0.06]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#059669]/15 border border-[#059669]/35 text-[#34D399] text-xs font-bold uppercase tracking-wider mb-5">
+          <Trophy class="w-3.5 h-3.5 text-[#FDE047]" />
+          <span>Native 50/60FPS Australian Sports Feeds</span>
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight mb-5">
+          AU IPTV Sports — Watch Live AFL, NRL, Cricket &amp; EPL in 4K 60FPS
+        </h1>
+        <p class="text-gray-300 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed mb-8">
+          Stop juggling five separate sports subscriptions costing $120+ AUD/month. Stream every Aussie footy round, summer Test match, Premier League fixture, and PPV fight night from a single buffer-free <strong>IPTV sports</strong> pass.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href={whatsappTrialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#059669] to-[#047857] text-white font-bold text-sm uppercase tracking-wider shadow-[0_0_25px_rgba(5,150,105,0.4)] hover:scale-[1.02] transition-all border border-[#10B981]/40"
+          >
+            <MessageCircle class="w-4 h-4 text-[#FDE047]" />
+            <span>Test Matchday 24h Free Trial</span>
+          </a>
+          <a
+            href="/iptv-subscription/"
+            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#0D0D14] hover:bg-[#131320] text-white font-bold text-sm border border-white/[0.12] hover:border-[#059669]/50 transition-all"
+          >
+            <span>See Sports Pass Plans</span>
+            <ArrowRight class="w-4 h-4 text-[#34D399]" />
+          </a>
+        </div>
+      </div>
+    </section>
 
-    <!-- Real Sports Match Center & Infinite Loop Carousel -->
+    <!-- Real Sports Match Center -->
     <LiveScores />
 
-    <!-- Dedicated Sports Deep Dive Editorial Section with High-Impact Cinematic Image -->
-    <section class="py-12 bg-[#090A10] border-y border-white/[0.06]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Visual Featured Sports Graphic -->
-        <div class="mb-10 rounded-3xl overflow-hidden border border-white/[0.1] shadow-2xl relative max-w-4xl mx-auto">
+    <!-- Sports Engineering Deep Dive -->
+    <section class="py-14 bg-[#090A10] border-y border-white/[0.06]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 rounded-3xl overflow-hidden border border-white/[0.1] shadow-2xl">
           <img
             src="/images/guides/watch-nrl-afl-australia.webp"
-            alt="AU IPTV Sports Edition — Live NRL, AFL and Cricket in 4K 60FPS across Australia under stadium floodlights"
-            class="w-full h-auto max-h-[420px] object-cover"
+            alt="AU IPTV Sports Edition — Live NRL, AFL and Cricket in 4K 60FPS across Australia"
+            class="w-full h-auto max-h-[400px] object-cover"
             loading="eager"
             width="1200"
             height="630"
           />
         </div>
 
-        <div class="max-w-3xl mx-auto text-center space-y-4">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#059669]/15 text-[#34D399] border border-[#059669]/30">
-            Engineered for Live Australian Sports
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Stop Subscribing to 5 Apps Just to Watch the Weekend Footy
-          </h2>
-          <p class="text-gray-300 text-base leading-relaxed">
-            Australian sports fans face the most fractured sports broadcast market on earth. Friday night footy is on one channel, Sunday Premier League is on an overseas app, cricket is locked behind another paywall, and Saturday night fight cards cost $60 AUD each. AU IPTV brings it all under one lightning-fast roof with dedicated 50FPS and 60FPS server pipes.
-          </p>
-        </div>
-
-        <!-- 3 Pillars Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           <div class="p-6 rounded-2xl bg-[#0D0D14] border border-white/[0.08]">
             <div class="text-[#34D399] text-2xl font-black mb-2">60 FPS</div>
-            <h3 class="text-lg font-bold text-white mb-2">Native High Frame Rate</h3>
-            <p class="text-gray-400 text-xs sm:text-sm">
-              Ball-tracking smoothness with zero judder. Fast-paced AFL kicks, NRL offloads, and 140km/h cricket deliveries look sharp and crystal clear.
+            <h2 class="text-lg font-bold text-white mb-2">Zero Ball-Tracking Judder</h2>
+            <p class="text-gray-400 text-sm">
+              Fast AFL torpedoes, NRL offloads, and 145 km/h fast bowling require true 50/60FPS progressive feeds — never choppy 25FPS re-encodes.
             </p>
           </div>
           <div class="p-6 rounded-2xl bg-[#0D0D14] border border-white/[0.08]">
-            <div class="text-[#FDE047] text-2xl font-black mb-2">&lt; 15s Latency</div>
-            <h3 class="text-lg font-bold text-white mb-2">Ahead of the Group Chat</h3>
-            <p class="text-gray-400 text-xs sm:text-sm">
-              Our direct Sydney (Equinix SY4) and Melbourne (NextDC M1) ingest servers beat traditional internet streaming delays by up to 35 seconds.
+            <div class="text-[#FDE047] text-2xl font-black mb-2">&lt; 15s Delay</div>
+            <h2 class="text-lg font-bold text-white mb-2">Ahead of the Group Chat</h2>
+            <p class="text-gray-400 text-sm">
+              Direct Sydney (Equinix SY4) and Melbourne (NextDC) edge delivery beats standard streaming apps by up to 35 seconds so goals aren't spoiled by mates.
             </p>
           </div>
           <div class="p-6 rounded-2xl bg-[#0D0D14] border border-white/[0.08]">
             <div class="text-[#60A5FA] text-2xl font-black mb-2">All PPV Included</div>
-            <h3 class="text-lg font-bold text-white mb-2">Zero Extra Fight Fees</h3>
-            <p class="text-gray-400 text-xs sm:text-sm">
-              Every major UFC championship, international boxing card, and wrestling PPV is included with your AU IPTV subscription at zero additional cost.
+            <h2 class="text-lg font-bold text-white mb-2">UFC, Boxing &amp; Big Cards</h2>
+            <p class="text-gray-400 text-sm">
+              Every numbered UFC card, Australian title fight, and international PPV event streams at zero additional cost.
             </p>
+          </div>
+        </div>
+
+        <!-- Detailed League Coverage Grid -->
+        <div class="bg-[#0D0D14] rounded-3xl p-8 border border-white/[0.08]">
+          <h2 class="text-2xl font-black text-white mb-6">Complete Sporting Codes Covered</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-gray-300">
+            <div class="space-y-2.5">
+              <h3 class="text-white font-bold text-base flex items-center gap-2"><Zap class="w-4 h-4 text-[#34D399]" /> Australian Codes</h3>
+              <p class="flex items-start gap-2"><CheckCircle2 class="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" /> <strong>AFL IPTV:</strong> Every home &amp; away match, Brownlow Medal, Finals &amp; MCG Grand Final.</p>
+              <p class="flex items-start gap-2"><CheckCircle2 class="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" /> <strong>NRL IPTV:</strong> All 27 rounds, Magic Round, State of Origin &amp; Grand Final live.</p>
+              <p class="flex items-start gap-2"><CheckCircle2 class="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" /> <strong>Cricket &amp; Motorsport:</strong> Ashes Tests, Big Bash League, Supercars, Bathurst 1000 &amp; A-League.</p>
+            </div>
+            <div class="space-y-2.5">
+              <h3 class="text-white font-bold text-base flex items-center gap-2"><Clock class="w-4 h-4 text-[#FDE047]" /> Global Sports + 7-Day Catch-Up</h3>
+              <p class="flex items-start gap-2"><CheckCircle2 class="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" /> <strong>Football:</strong> All 380 English Premier League games, UEFA Champions League, La Liga &amp; Serie A.</p>
+              <p class="flex items-start gap-2"><CheckCircle2 class="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" /> <strong>Combat &amp; Racing:</strong> UFC Fight Night &amp; Main PPVs, Formula 1 (all practice/quali/race) &amp; MotoGP.</p>
+              <p class="flex items-start gap-2"><CheckCircle2 class="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" /> <strong>US &amp; Tennis:</strong> NBA, NFL, NHL, Australian Open, Wimbledon &amp; PGA/LIV Golf.</p>
+            </div>
+          </div>
+          <div class="mt-6 pt-6 border-t border-white/[0.06] flex flex-wrap gap-3 text-xs">
+            <a href="/guides/how-to-watch-nrl-afl-australia/" class="text-[#34D399] font-bold hover:underline">Read Full NRL &amp; AFL 4K Guide &rarr;</a>
+            <span class="text-gray-600">•</span>
+            <a href="/livescore/" class="text-[#34D399] font-bold hover:underline">Open Live Match Center &rarr;</a>
+            <span class="text-gray-600">•</span>
+            <a href="/iptv-subscription/" class="text-[#34D399] font-bold hover:underline">Get 12-Month Pass ($90 AUD) &rarr;</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Feature Grid -->
-    <FeatureGrid />
+    <FAQSection
+      items={sportsFaqs}
+      headingPrefix="Australian Sports IPTV"
+      headingHighlight="FAQs"
+      subheading="Answers on AFL, NRL, UFC PPV, stream latency, and 7-day catch-up TV."
+    />
 
-    <!-- 3. Interactive Pricing Cards -->
-    <PricingCard />
-
-    <!-- 5. Referral Banner (15% commission) -->
-    <ReferralBanner />
-
-    <!-- 6. Verified Australian Customer Reviews -->
-    <UserReviewsSection />
-
-    <!-- 7. 3-Step Setup Process -->
-    <ProcessSteps />
-
-    <!-- 8. Supported Devices Matrix -->
-    <SupportedDevices />
-
-    <!-- 9. Major Aussie Metro Cities Covered -->
-    <CitiesList />
-
-    <!-- 10. Direct Contact Form (Telegram / WhatsApp Fallback) -->
-    <ContactForm />
-
-    <!-- 11. Frequently Asked Questions -->
-    <FAQSection />
-
-    <!-- 12. Final High-Conversion CTA Banner -->
     <CTASection />
   </main>
 
-  <!-- Global Footer -->
   <Footer />
-
-  <!-- Conversion & Retention Boosters (Capped 24h via LocalStorage) -->
-  <ExitPopup />
-  <SocialPopup />
-  <GroupsPopup />
   <FloatingWhatsApp />
 </Layout>

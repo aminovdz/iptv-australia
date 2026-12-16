@@ -1,0 +1,238 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import FAQSection from '../components/FAQSection.astro';
+import CTASection from '../components/CTASection.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+
+import {
+  Tv,
+  Server,
+  ShieldCheck,
+  Zap,
+  Clock,
+  Smartphone,
+  CheckCircle2,
+  ArrowRight,
+  MessageCircle,
+  Globe
+} from 'lucide-astro';
+
+const currentYear = new Date().getFullYear();
+const whatsappTrialUrl = "https://wa.me/213550592200?text=G%27day%21+I+want+to+test+the+AU+IPTV+service+with+a+free+24-hour+trial.";
+
+const iptvServicesFaqs = [
+  {
+    question: "What makes AU IPTV different from generic overseas IPTV services?",
+    answer: "Most cheap IPTV services route streams from overloaded European or North American datacenters, causing 180–250ms ping and Friday-night footy buffering in Australia. AU IPTV operates local Sydney and Melbourne NBN peering nodes (<15ms latency), native 50/60FPS Australian sports channels, accurate AEST/AWST EPG listings, and responsive 24/7 WhatsApp support."
+  },
+  {
+    question: "What is included in your Australian IPTV service?",
+    answer: "Every active AU IPTV service includes full Australian free-to-air networks, dedicated 4K/60FPS sports channels (NRL, AFL, Cricket, EPL, F1, UFC PPV), UK/US/European/multicultural channels, an updated 4K VOD movie & series library, 7-day catch-up TV, and an EPG guide."
+  },
+  {
+    question: "Can I use your IPTV service on more than one TV in my home?",
+    answer: "Yes. Our flagship 12-Month Pass ($90 AUD) includes 2 simultaneous connections at no extra cost so two family members can stream different live channels on separate TVs or devices at the same time."
+  },
+  {
+    question: "How reliable is the IPTV service during major events like State of Origin or AFL Grand Final?",
+    answer: "AU IPTV uses Anti-Freeze 9.8™ multi-node load balancing across Sydney, Melbourne, Brisbane, Perth, and Adelaide edge caches. If any single upstream link spikes during peak finals traffic, streams seamlessly switch to a hot standby feed in milliseconds."
+  }
+];
+---
+
+<Layout
+  title={`IPTV Services Australia (${currentYear}) — #1 Reliable 4K Australian IPTV Service`}
+  description={`Explore AU IPTV's premium Australian IPTV services. Local Sydney & Melbourne NBN servers, 4K 60FPS live NRL/AFL/EPL sports, 7-day catch-up & 24/7 support from $7.50 AUD/mo.`}
+  keywords={[
+    'iptv services',
+    'iptv service',
+    'australian iptv',
+    'iptv service australia',
+    'iptv services australia',
+    'iptv provider australia',
+    `reliable iptv service ${currentYear}`
+  ]}
+  canonicalURL="https://au-iptv.net/iptv-services/"
+  includeProductSchema={true}
+>
+  <StickyHeader currentPath="/iptv-services/" />
+
+  <main id="main-content" class="flex-1 flex flex-col">
+    <!-- Commercial Hero -->
+    <section class="relative pt-14 pb-16 bg-gradient-to-b from-[#060609] via-[#0B0D14] to-[#060609] border-b border-white/[0.06]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#059669]/15 border border-[#059669]/35 text-[#34D399] text-xs font-bold uppercase tracking-wider mb-5">
+          <Tv class="w-3.5 h-3.5 text-[#FDE047]" />
+          <span>Commercial-Grade Australian IPTV Service ({currentYear})</span>
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight mb-5">
+          IPTV Services in Australia — Engineered for Zero-Buffer 4K Streaming
+        </h1>
+        <p class="text-gray-300 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed mb-8">
+          Searching for a dependable <strong>IPTV service</strong> built specifically for Australian broadband? AU IPTV combines local NBN edge servers, native 60FPS Aussie sports, and instant WhatsApp onboarding into one complete <strong>Australian IPTV</strong> platform.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href={whatsappTrialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#059669] to-[#047857] text-white font-bold text-sm uppercase tracking-wider shadow-[0_0_25px_rgba(5,150,105,0.4)] hover:scale-[1.02] transition-all border border-[#10B981]/40"
+          >
+            <MessageCircle class="w-4 h-4 text-[#FDE047]" />
+            <span>Start Free 24-Hour Service Test</span>
+          </a>
+          <a
+            href="/iptv-subscription/"
+            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#0D0D14] hover:bg-[#131320] text-white font-bold text-sm border border-white/[0.12] hover:border-[#059669]/50 transition-all"
+          >
+            <span>Compare Subscription Plans</span>
+            <ArrowRight class="w-4 h-4 text-[#34D399]" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Core Pillars of AU IPTV Services -->
+    <section class="py-14 bg-[#060609]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
+            What Defines a Tier-1 Australian IPTV Service?
+          </h2>
+          <p class="text-gray-400 text-sm sm:text-base mt-3">
+            Not all IPTV services are equal. Here are the six infrastructure standards included with every AU IPTV account.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+          <div class="bg-[#0D0D14] p-6 rounded-2xl border border-white/[0.08]">
+            <div class="w-11 h-11 rounded-xl bg-[#059669]/20 flex items-center justify-center text-[#34D399] mb-4 border border-[#059669]/30">
+              <Server class="w-5 h-5" />
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Domestic Australian Edge Nodes</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Dedicated PoPs in Sydney, Melbourne, Brisbane, Perth, and Adelaide deliver sub-15ms east-coast routing over Telstra, Optus, TPG, and Aussie Broadband NBN.
+            </p>
+          </div>
+
+          <div class="bg-[#0D0D14] p-6 rounded-2xl border border-white/[0.08]">
+            <div class="w-11 h-11 rounded-xl bg-[#D97706]/20 flex items-center justify-center text-[#FDE047] mb-4 border border-[#D97706]/30">
+              <Zap class="w-5 h-5" />
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Anti-Freeze 9.8™ Stability</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Adaptive H.265 HEVC bitrates and automated failover prevent freezing during high-traffic NRL, AFL, and Premier League broadcasts.
+            </p>
+          </div>
+
+          <div class="bg-[#0D0D14] p-6 rounded-2xl border border-white/[0.08]">
+            <div class="w-11 h-11 rounded-xl bg-[#2563EB]/20 flex items-center justify-center text-[#60A5FA] mb-4 border border-[#2563EB]/30">
+              <Globe class="w-5 h-5" />
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Full Aussie &amp; Global Channels</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Australian local FTA &amp; sports networks paired with UK, US, NZ, Irish, Greek, Italian, Arabic, Indian, and European channels plus 4K VOD.
+            </p>
+          </div>
+
+          <div class="bg-[#0D0D14] p-6 rounded-2xl border border-white/[0.08]">
+            <div class="w-11 h-11 rounded-xl bg-[#059669]/20 flex items-center justify-center text-[#34D399] mb-4 border border-[#059669]/30">
+              <Clock class="w-5 h-5" />
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">7-Day Catch-Up &amp; Accurate EPG</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Replay overnight European football or F1 races over breakfast with synchronized AEST/ACST/AWST TV listings built right into your player.
+            </p>
+          </div>
+
+          <div class="bg-[#0D0D14] p-6 rounded-2xl border border-white/[0.08]">
+            <div class="w-11 h-11 rounded-xl bg-[#D97706]/20 flex items-center justify-center text-[#FDE047] mb-4 border border-[#D97706]/30">
+              <Smartphone class="w-5 h-5" />
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Universal Device Support</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Compatible with Amazon Fire Stick, Samsung/LG Smart TVs, Apple TV, Google TV, Nvidia Shield, Windows/Mac, and iOS/Android via Xtream Codes or M3U.
+            </p>
+          </div>
+
+          <div class="bg-[#0D0D14] p-6 rounded-2xl border border-white/[0.08]">
+            <div class="w-11 h-11 rounded-xl bg-[#2563EB]/20 flex items-center justify-center text-[#60A5FA] mb-4 border border-[#2563EB]/30">
+              <ShieldCheck class="w-5 h-5" />
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">24-Hour Satisfaction Guarantee</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Transparent AUD pricing with zero lock-in contracts, 2-minute WhatsApp setup help, and a clear 24-hour money-back guarantee.
+            </p>
+          </div>
+        </div>
+
+        <!-- Premium AU IPTV vs Generic Reseller Comparison -->
+        <div class="bg-[#0D0D14] rounded-3xl p-8 border border-white/[0.08] mb-10">
+          <h2 class="text-2xl font-black text-white mb-6 text-center">
+            Premium Australian IPTV Service vs. Cheap Generic Resellers
+          </h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm text-gray-300">
+              <thead class="text-xs uppercase text-gray-400 border-b border-white/[0.08]">
+                <tr>
+                  <th scope="col" class="py-3 px-4">Service Criteria</th>
+                  <th scope="col" class="py-3 px-4 text-[#34D399]">AU IPTV Service</th>
+                  <th scope="col" class="py-3 px-4 text-red-400">Cheap Overseas Lists</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/[0.05]">
+                <tr>
+                  <td class="py-3.5 px-4 font-semibold text-white">Server Routing</td>
+                  <td class="py-3.5 px-4 text-[#34D399]">Australian Edge Nodes (&lt;15ms)</td>
+                  <td class="py-3.5 px-4 text-gray-400">Overloaded EU/US VPS (200ms+)</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-semibold text-white">Live Footy Motion</td>
+                  <td class="py-3.5 px-4 text-[#34D399]">True 50/60 FPS Sports Feeds</td>
+                  <td class="py-3.5 px-4 text-gray-400">Choppy 25–30 FPS Re-streams</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-semibold text-white">Free Trial Before Buying</td>
+                  <td class="py-3.5 px-4 text-[#34D399]">Yes — Instant 24-Hour Trial</td>
+                  <td class="py-3.5 px-4 text-gray-400">Usually Paid-Only or Broken</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-semibold text-white">Included Player App</td>
+                  <td class="py-3.5 px-4 text-[#34D399]">Free Premium Player (6M &amp; 12M)</td>
+                  <td class="py-3.5 px-4 text-gray-400">None ($25–$40 extra cost)</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-semibold text-white">Customer Support</td>
+                  <td class="py-3.5 px-4 text-[#34D399]">24/7 Live WhatsApp &amp; Email</td>
+                  <td class="py-3.5 px-4 text-gray-400">Unanswered Tickets / Ghosting</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-6 pt-6 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-4 text-xs">
+            <div class="flex flex-wrap gap-4">
+              <a href="/iptv-subscription/" class="text-[#34D399] font-bold hover:underline flex items-center gap-1"><CheckCircle2 class="w-4 h-4" /> See IPTV Subscription Pricing</a>
+              <a href="/best-iptv/" class="text-[#34D399] font-bold hover:underline">Read Best IPTV Australia Rankings</a>
+              <a href="/guides/iptv-setup-guide-australia/" class="text-[#34D399] font-bold hover:underline">Device Setup Guides</a>
+            </div>
+            <a href="/iptv-subscription/" class="px-5 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold">Choose Your Plan &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <FAQSection
+      items={iptvServicesFaqs}
+      headingPrefix="Australian IPTV Services"
+      headingHighlight="FAQs"
+      subheading="Key questions about AU IPTV reliability, channel selection, multi-room viewing, and local server infrastructure."
+    />
+
+    <CTASection />
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+</Layout>

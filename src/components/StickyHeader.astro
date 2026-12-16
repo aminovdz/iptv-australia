@@ -9,13 +9,12 @@ const { currentPath = Astro.url.pathname } = Astro.props;
 
 const navLinks = [
   { name: 'Home', href: '/' },
+  { name: 'IPTV Services', href: '/iptv-services/' },
+  { name: 'Subscriptions', href: '/iptv-subscription/' },
+  { name: 'Best IPTV', href: '/best-iptv/' },
   { name: 'Sports 4K', href: '/iptv-sports/' },
   { name: 'Match Center', href: '/livescore/' },
-  { name: 'Features', href: '/#features' },
-  { name: 'Pricing', href: '/#pricing' },
-  { name: '12-Month Pass', href: '/au-iptv-12-months/' },
-  { name: 'Devices', href: '/#devices' },
-  { name: 'Guides & Blog', href: '/guides/' },
+  { name: 'Guides', href: '/guides/' },
   { name: 'Contact', href: '/contact/' }
 ];
 
@@ -32,7 +31,7 @@ const whatsappUrl = "https://wa.me/213550592200?text=G%27day%21+I+would+like+to+
       <span class="text-gray-200 text-[11px] sm:text-xs">
         12 Months + Premium Player Included for only <strong class="text-[#FDE047] font-black">$90 AUD</strong> (~$7.50/mo) · Instant Activation 24/7!
       </span>
-      <a href="/#pricing" class="inline-flex items-center gap-1 text-[#34D399] hover:text-white hover:underline font-bold ml-1 text-xs">
+      <a href="/iptv-subscription/" class="inline-flex items-center gap-1 text-[#34D399] hover:text-white hover:underline font-bold ml-1 text-xs">
         View Plans <ArrowRight class="w-3 h-3" />
       </a>
     </div>

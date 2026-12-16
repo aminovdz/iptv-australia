@@ -1,22 +1,30 @@
 ---
 import { HelpCircle, ChevronDown, MessageCircle } from 'lucide-astro';
 
-interface FAQItem {
+export interface FAQItem {
   question: string;
   answer: string;
 }
 
-const faqs: FAQItem[] = [
+interface Props {
+  items?: FAQItem[];
+  headingPrefix?: string;
+  headingHighlight?: string;
+  subheading?: string;
+  renderSchema?: boolean;
+}
+
+const defaultFaqs: FAQItem[] = [
   {
-    question: "What is AU IPTV and how does it work in Australia?",
-    answer: "AU IPTV is a next-generation television streaming service that delivers live Australian free-to-air networks, dedicated sports channels, and international entertainment directly over your high-speed internet connection. Unlike traditional cable or satellite pay-TV, there are no proprietary hardware boxes, satellite dishes, or lock-in contracts. You simply install our app (or compatible players like TiviMate or IPTV Smarters) on your Smart TV, Fire Stick, Apple TV, or mobile device and start streaming immediately."
+    question: "What is AU IPTV and how does IPTV Australia work?",
+    answer: "AU IPTV is a next-generation Australian television streaming service that delivers live Australian free-to-air networks, dedicated sports channels, and international entertainment directly over your NBN or 5G internet connection. Unlike traditional cable or satellite pay-TV, there are no proprietary hardware boxes, satellite dishes, or lock-in contracts. You simply install our app (or compatible players like TiviMate or IPTV Smarters) on your Smart TV, Fire Stick, Apple TV, or mobile device and start streaming immediately."
   },
   {
     question: "Is IPTV legal in Australia?",
     answer: "Yes, IPTV technology is completely legal in Australia and is widely used across telecommunications networks. In Australia, copyright enforcement under Section 115A of the Copyright Act focuses on domain-level ISP injunctions against unauthorized host servers rather than individual viewers. AU IPTV operates high-availability private routing nodes with 256-bit encryption to ensure maximum privacy, security, and continuous viewing stability."
   },
   {
-    question: "What NBN internet speed do I need for buffer-free 4K streaming?",
+    question: "What NBN internet speed do I need for buffer-free 4K IPTV streaming?",
     answer: "Our Anti-Freeze 9.8™ streams are engineered for high efficiency. For Full HD (1080p 60FPS) playback, a steady connection of at least 15 Mbps is recommended. For native 4K Ultra HD and 8K HDR streams, a connection of 25 Mbps or higher is optimal. This means standard NBN 25, NBN 50, and NBN 100 plans (as well as 4G/5G and Starlink connections) perform flawlessly across all Aussie households."
   },
   {
@@ -28,7 +36,7 @@ const faqs: FAQItem[] = [
     answer: "Because many European football matches and international motorsport races take place between 1:00 AM and 5:00 AM Australian Eastern Standard Time (AEST), our service includes a built-in 7-Day Catch-Up TV feature. You can replay any broadcast match from the beginning over breakfast without staying up all night or worrying about manual recordings."
   },
   {
-    question: "How quickly do I get my activation codes after subscribing?",
+    question: "How quickly do I get my IPTV subscription activation codes?",
     answer: "Activation is virtually instantaneous. Within 2 minutes of your order confirmation, you will receive your M3U playlist URL, Xtream Codes credentials, and step-by-step setup guides via WhatsApp or email. Our automated dispatch system operates 24/7."
   },
   {
@@ -37,15 +45,23 @@ const faqs: FAQItem[] = [
   },
   {
     question: "How does the included Premium Player app work with the 6 & 12-month plans?",
-    answer: "Customers who select our 6-Month ($50 AUD) or 12-Month ($90 AUD) pass receive an official licensed activation of our Premium Player application completely free of charge. This player features lightning-fast channel switching (under 0.3s), automatic EPG synchronization, custom favorites lists, and dual-connection capability on your main home device."
+    answer: "Customers who select our 6-Month ($50 AUD) or 12-Month ($90 AUD) pass receive an official licensed activation of our Premium Player application completely free of charge. This player features lightning-fast channel switching (under 0.3s), automatic EPG synchronization, custom favorites lists, and dual-connection capability on the 12-month plan."
   }
 ];
 
-// Server-side JSON-LD FAQ Schema code for Google Rich Snippets
+const {
+  items = defaultFaqs,
+  headingPrefix = "Everything You Need to Know About",
+  headingHighlight = "AU IPTV",
+  subheading = "Got questions about NBN compatibility, Aussie sports fixtures, or how to get started? We have direct, honest answers.",
+  renderSchema = true
+} = Astro.props;
+
+// Server-side JSON-LD FAQ Schema (Guaranteed single FAQPage block per page)
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": faqs.map((faq) => ({
+  "mainEntity": items.map((faq) => ({
     "@type": "Question",
     "name": faq.question,
     "acceptedAnswer": {
@@ -56,29 +72,30 @@ const faqSchema = {
 };
 ---
 
-<section id="faq" class="py-20 md:py-28 relative bg-[#060609]" aria-labelledby="faq-heading">
-  <!-- Server-Side FAQ JSON-LD -->
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+<section id="faq" class="py-16 md:py-24 relative bg-[#060609]" aria-labelledby="faq-heading">
+  {renderSchema && (
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  )}
 
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
     
     <!-- Section Heading -->
-    <div class="text-center mb-16">
+    <div class="text-center mb-14">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#059669]/15 border border-[#059669]/30 text-[#34D399] text-xs font-bold uppercase tracking-wider mb-4">
         <HelpCircle class="w-3.5 h-3.5 text-[#FDE047]" />
         <span>Frequently Asked Questions</span>
       </div>
       <h2 id="faq-heading" class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight mb-4">
-        Everything You Need to Know About <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#10B981] via-[#FDE047] to-[#D97706]">AU IPTV</span>
+        {headingPrefix} <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#10B981] via-[#FDE047] to-[#D97706]">{headingHighlight}</span>
       </h2>
       <p class="text-gray-300 text-base sm:text-lg leading-relaxed font-normal">
-        Got questions about NBN compatibility, Aussie sports fixtures, or how to get started? We have direct, honest answers.
+        {subheading}
       </p>
     </div>
 
     <!-- Accordion FAQ Items -->
     <div class="space-y-4">
-      {faqs.map((faq, index) => (
+      {items.map((faq, index) => (
         <details
           class="group bg-[#0D0D14] hover:bg-[#131320] rounded-2xl border border-white/[0.08] open:border-[#059669]/50 transition-all duration-200 overflow-hidden"
           id={`faq-item-${index}`}

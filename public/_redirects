@@ -1,25 +1,34 @@
-# Enforce HTTPS (HTTP → HTTPS)
+# Enforce HTTPS (HTTP -> HTTPS)
 http://au-iptv.net/* https://au-iptv.net/:splat 301
+
+# Consolidate deprecated / cannibalizing routes (301 Permanent Redirects)
+/landing-v2 /iptv-sports/ 301
+/landing-v2/ /iptv-sports/ 301
+/landing-v3 /cable-alternative/ 301
+/landing-v3/ /cable-alternative/ 301
+/iptv-for-australia /iptv-australia/ 301
+/iptv-for-australia/ /iptv-australia/ 301
+/au-iptv-12-months /iptv-subscription/ 301
+/au-iptv-12-months/ /iptv-subscription/ 301
 
 # Enforce trailing slash: redirect all non-trailing-slash URLs to their trailing-slash equivalents
 # Core pages
-/cable-alternative /cable-alternative/ 301
-/guides /guides/ 301
-/referral /referral/ 301
-/terms /terms/ 301
 /iptv-australia /iptv-australia/ 301
-/iptv-for-australia /iptv-for-australia/ 301
-/contact /contact/ 301
-/disclaimer /disclaimer/ 301
-/au-iptv-12-months /au-iptv-12-months/ 301
-/livescore /livescore/ 301
+/iptv-services /iptv-services/ 301
+/iptv-subscription /iptv-subscription/ 301
 /best-iptv /best-iptv/ 301
 /iptv-sports /iptv-sports/ 301
 /cable-alternative /cable-alternative/ 301
+/livescore /livescore/ 301
+/guides /guides/ 301
+/compare /compare/ 301
+/referral /referral/ 301
+/contact /contact/ 301
 /privacy /privacy/ 301
+/terms /terms/ 301
 /refund /refund/ 301
 /dmca /dmca/ 301
-/compare /compare/ 301
+/disclaimer /disclaimer/ 301
 
 # Compare pages
 /compare/au-iptv-vs-xtreme-tv-australia /compare/au-iptv-vs-xtreme-tv-australia/ 301
@@ -38,3 +47,6 @@ http://au-iptv.net/* https://au-iptv.net/:splat 301
 /guides/is-iptv-legal-in-australia /guides/is-iptv-legal-in-australia/ 301
 /guides/best-iptv-fire-stick-australia /guides/best-iptv-fire-stick-australia/ 301
 /guides/how-to-watch-nrl-afl-australia /guides/how-to-watch-nrl-afl-australia/ 301
+/guides/free-iptv-m3u-australia-vs-paid /guides/free-iptv-m3u-australia-vs-paid/ 301
+/guides/iptv-setup-guide-australia /guides/iptv-setup-guide-australia/ 301
+/guides/nbn-isp-throttling-iptv-australia /guides/nbn-isp-throttling-iptv-australia/ 301

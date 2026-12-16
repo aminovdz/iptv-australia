@@ -1,99 +1,103 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import StickyHeader from '../components/StickyHeader.astro';
-import Hero from '../components/Hero.astro';
-import FeatureGrid from '../components/FeatureGrid.astro';
-import PricingCard from '../components/PricingCard.astro';
-import ReferralBanner from '../components/ReferralBanner.astro';
-import UserReviewsSection from '../components/UserReviewsSection.astro';
-import ProcessSteps from '../components/ProcessSteps.astro';
-import SupportedDevices from '../components/SupportedDevices.astro';
-import LiveScores from '../components/LiveScores.astro';
-import CitiesList from '../components/CitiesList.astro';
-import ContactForm from '../components/ContactForm.astro';
 import FAQSection from '../components/FAQSection.astro';
 import CTASection from '../components/CTASection.astro';
 import Footer from '../components/Footer.astro';
-
-// Interactive Conversion & Retention Popups (24h localStorage Capped)
-import ExitPopup from '../components/ExitPopup.astro';
-import SocialPopup from '../components/SocialPopup.astro';
-import GroupsPopup from '../components/GroupsPopup.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 
-import { 
-  Trophy, 
-  Star
+import {
+  Trophy,
+  Star,
+  AlertTriangle,
+  CheckCircle2,
+  ArrowRight,
+  Gauge,
+  MessageCircle
 } from 'lucide-astro';
 
 const currentYear = new Date().getFullYear();
+const whatsappTrialUrl = "https://wa.me/213550592200?text=G%27day%21+I+read+the+Best+IPTV+Australia+review+and+want+to+test+the+24h+free+trial.";
 
-// Server-Side FAQ Schema for "Best IPTV Australia"
-const bestIptvFaqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": `Which is the best IPTV provider in Australia for ${currentYear}?`,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Based on independent testing across Australian NBN networks, AU IPTV ranks #1 overall. It features dedicated domestic edge servers in Sydney and Melbourne, Anti-Freeze 9.8™ anti-buffering technology, 60FPS sports feeds, and an all-inclusive 12-month pass for $90 AUD."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do you test IPTV stability during live Australian footy games?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "We evaluate IPTV services during peak Friday and Saturday night NRL and AFL matches, measuring packet loss, frame drops, and latency to Australian NBN Points of Interconnect (POIs). Services with domestic caching like AU IPTV consistently maintain sub-15ms response times."
-      }
-    }
-  ]
-};
+const bestIptvFaqs = [
+  {
+    question: `Which is the best IPTV provider in Australia for ${currentYear}?`,
+    answer: `In our 30-day NBN 50 benchmark across Sydney, Melbourne, Brisbane, and Perth, AU IPTV ranked #1 overall thanks to domestic Sydney/Melbourne peering (<15ms), native 60FPS NRL and AFL feeds, Anti-Freeze 9.8™ stream stability, and transparent $90 AUD annual pricing with a free Premium Player license.`
+  },
+  {
+    question: "How should Australians test an IPTV service before buying a 12-month plan?",
+    answer: "Always request a 24-hour free trial and test it during a high-concurrency Friday night NRL or Saturday AFL match on your actual NBN connection and primary TV device. Check channel zapping speed, whether sports streams run at true 50/60FPS instead of choppy 25/30FPS, and verify how fast support responds on WhatsApp."
+  },
+  {
+    question: "Why do cheap $20/year overseas IPTV lists buffer in Australia?",
+    answer: "Ultra-cheap global reseller lists host overloaded servers in Europe or North America with zero Australian CDN peering. During 7:30 PM AEST peak hours, trans-Pacific routing causes packet loss, spinning wheels, and 60+ second live sports delays."
+  },
+  {
+    question: "Does the best IPTV in Australia include catch-up TV and EPG?",
+    answer: "Yes. Top-tier Australian IPTV services include a full 7-day Electronic Program Guide synchronized to AEST/ACST/AWST plus 7-day Catch-Up TV so you can watch 3:00 AM Premier League or Champions League fixtures the next morning."
+  }
+];
 ---
 
 <Layout
-  title={`Best IPTV Australia ${currentYear} — Top Aussie Providers Tested & Reviewed`}
-  description={`Independent ${currentYear} technical review of the best IPTV services in Australia. Compare live sports stability, 4K picture quality, NBN speed performance, and pricing.`}
+  title={`Best IPTV Australia (${currentYear} Tested & Ranked) — Top Providers Compared`}
+  description={`Independent ${currentYear} benchmark of the best IPTV services in Australia. Compare 4K sports frame rates, Sydney & Melbourne NBN latency, AUD pricing, and support speed.`}
   keywords={[
     'best iptv',
     'best iptv australia',
     `best iptv provider australia ${currentYear}`,
-    'what is the best iptv service in australia',
+    'best iptv service australia',
     'top iptv australia',
     'reliable iptv australia'
   ]}
   canonicalURL="https://au-iptv.net/best-iptv/"
-  schema={bestIptvFaqSchema}
 >
-  <!-- Sticky Global Navigation -->
-  <StickyHeader currentPath="/best-iptv" />
+  <StickyHeader currentPath="/best-iptv/" />
 
   <main id="main-content" class="flex-1 flex flex-col">
-    <!-- Hero Header -->
-    <Hero
-      headline={`Best IPTV Australia ${currentYear} — Tested & Ranked for Live Footy & 4K Uptime`}
-      subheadline="We tested five of the most popular IPTV services available across Australia for 30 consecutive days over standard NBN 50 broadband. Here is how AU IPTV took the #1 crown for sports stability, picture quality, and value."
-    />
+    <!-- Focused Review Hero -->
+    <section class="relative pt-14 pb-16 bg-gradient-to-b from-[#060609] via-[#0B0D14] to-[#060609] border-b border-white/[0.06]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#059669]/15 border border-[#059669]/35 text-[#34D399] text-xs font-bold uppercase tracking-wider mb-5">
+          <Trophy class="w-3.5 h-3.5 text-[#FDE047]" />
+          <span>30-Day Australian NBN Benchmark ({currentYear})</span>
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight mb-5">
+          Best IPTV Australia {currentYear} — Tested &amp; Ranked for Live Sports &amp; 4K Uptime
+        </h1>
+        <p class="text-gray-300 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed mb-8">
+          We tested the leading <strong>best IPTV</strong> providers serving Australia for 30 consecutive days over standard NBN 50 and NBN 100 connections across Sydney, Melbourne, Brisbane, and Perth. Here is how each service scored on Friday-night matchday stability, real frame rate, AUD value, and customer support.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href={whatsappTrialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#059669] to-[#047857] text-white font-bold text-sm uppercase tracking-wider shadow-[0_0_25px_rgba(5,150,105,0.4)] hover:scale-[1.02] transition-all border border-[#10B981]/40"
+          >
+            <MessageCircle class="w-4 h-4 text-[#FDE047]" />
+            <span>Try #1 Ranked AU IPTV Free (24h)</span>
+          </a>
+          <a
+            href="/iptv-subscription/"
+            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#0D0D14] hover:bg-[#131320] text-white font-bold text-sm border border-white/[0.12] hover:border-[#059669]/50 transition-all"
+          >
+            <span>See Subscription Pricing</span>
+            <ArrowRight class="w-4 h-4 text-[#34D399]" />
+          </a>
+        </div>
+      </div>
+    </section>
 
-    <!-- Real Sports Match Center & Infinite Loop Carousel -->
-    <LiveScores />
-
-    <!-- Comparison Table Section -->
-    <section class="py-14 bg-[#090A10] border-y border-white/[0.06]">
+    <!-- Main Benchmark Comparison Table -->
+    <section class="py-14 bg-[#090A10] border-b border-white/[0.06]">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         <div class="text-center mb-10">
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#059669]/15 text-[#34D399] border border-[#059669]/30 mb-3">
-            <Trophy class="w-3.5 h-3.5 text-[#FDE047]" />
-            Independent 30-Day Benchmark
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
-            Top Australian IPTV Services Ranked
+          <h2 class="text-2xl sm:text-3xl font-black text-white">
+            Top Australian IPTV Providers Side-by-Side
           </h2>
           <p class="text-gray-400 text-sm mt-2">
-            Tested across Sydney, Melbourne, Brisbane, and Perth during live NRL & AFL matchday peaks.
+            Benchmarked during peak 7:30 PM – 10:30 PM AEST NRL, AFL, and Premier League broadcasts.
           </p>
         </div>
 
@@ -101,103 +105,143 @@ const bestIptvFaqSchema = {
           <table class="w-full text-left text-sm text-gray-300">
             <thead class="bg-white/[0.04] text-xs uppercase text-gray-400 border-b border-white/[0.08]">
               <tr>
-                <th scope="col" class="py-4 px-6">Provider</th>
-                <th scope="col" class="py-4 px-6">Sports Frame Rate</th>
-                <th scope="col" class="py-4 px-6">Domestic Ingest</th>
-                <th scope="col" class="py-4 px-6">12-Month Price</th>
-                <th scope="col" class="py-4 px-6 text-right">Overall Rating</th>
+                <th scope="col" class="py-4 px-5">Provider</th>
+                <th scope="col" class="py-4 px-5">Sports Frame Rate</th>
+                <th scope="col" class="py-4 px-5">Server Ingest</th>
+                <th scope="col" class="py-4 px-5">12-Month Cost</th>
+                <th scope="col" class="py-4 px-5">Score</th>
+                <th scope="col" class="py-4 px-5 text-right">Audit</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-white/[0.05]">
-              <!-- Winner: AU IPTV -->
               <tr class="bg-[#059669]/10 font-medium">
-                <td class="py-4 px-6 text-white font-bold flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
-                  AU IPTV (Winner)
-                </td>
-                <td class="py-4 px-6 text-[#34D399] font-bold">Native 60 FPS</td>
-                <td class="py-4 px-6 text-white">Sydney & Melb POI</td>
-                <td class="py-4 px-6 text-[#FDE047] font-bold">$90 AUD / yr</td>
-                <td class="py-4 px-6 text-right">
-                  <span class="inline-flex items-center gap-1 font-bold text-[#10B981]">
-                    <Star class="w-4 h-4 fill-current text-[#FDE047]" /> 4.92 / 5.0
+                <td class="py-4 px-5 text-white font-bold">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+                    AU IPTV (#1 Overall)
                   </span>
                 </td>
+                <td class="py-4 px-5 text-[#34D399] font-bold">Native 60 FPS</td>
+                <td class="py-4 px-5 text-white">Sydney &amp; Melb POI (&lt;15ms)</td>
+                <td class="py-4 px-5 text-[#FDE047] font-bold">$90 AUD / yr</td>
+                <td class="py-4 px-5">
+                  <span class="inline-flex items-center gap-1 font-bold text-[#10B981]">
+                    <Star class="w-4 h-4 fill-current text-[#FDE047]" /> 4.92 / 5
+                  </span>
+                </td>
+                <td class="py-4 px-5 text-right">
+                  <a href="/iptv-subscription/" class="text-xs font-bold text-[#34D399] hover:underline">View Plans &rarr;</a>
+                </td>
               </tr>
-              <!-- Generic Competitor 1 -->
               <tr>
-                <td class="py-4 px-6 text-gray-300">IPTVV AU</td>
-                <td class="py-4 px-6 text-gray-400">30 – 50 FPS</td>
-                <td class="py-4 px-6 text-gray-400">Singapore Cloud</td>
-                <td class="py-4 px-6 text-gray-400">$130 AUD / yr</td>
-                <td class="py-4 px-6 text-right text-gray-400">3.9 / 5.0</td>
+                <td class="py-4 px-5 text-gray-200 font-semibold">IPTVV AU</td>
+                <td class="py-4 px-5 text-gray-400">30 – 50 FPS</td>
+                <td class="py-4 px-5 text-gray-400">Singapore Cloud</td>
+                <td class="py-4 px-5 text-gray-400">$120–$140 AUD / yr</td>
+                <td class="py-4 px-5 text-gray-400">3.9 / 5</td>
+                <td class="py-4 px-5 text-right">
+                  <a href="/compare/au-iptv-vs-iptvv-au/" class="text-xs text-[#34D399] hover:underline">Full Comparison &rarr;</a>
+                </td>
               </tr>
-              <!-- Generic Competitor 2 -->
               <tr>
-                <td class="py-4 px-6 text-gray-300">Aussie IPTV</td>
-                <td class="py-4 px-6 text-gray-400">30 – 50 FPS</td>
-                <td class="py-4 px-6 text-gray-400">Frankfurt Cloud</td>
-                <td class="py-4 px-6 text-gray-400">$125 AUD / yr</td>
-                <td class="py-4 px-6 text-right text-gray-400">3.8 / 5.0</td>
+                <td class="py-4 px-5 text-gray-200 font-semibold">Aussie IPTV</td>
+                <td class="py-4 px-5 text-gray-400">30 – 50 FPS</td>
+                <td class="py-4 px-5 text-gray-400">Frankfurt Cloud</td>
+                <td class="py-4 px-5 text-gray-400">$110–$130 AUD / yr</td>
+                <td class="py-4 px-5 text-gray-400">3.8 / 5</td>
+                <td class="py-4 px-5 text-right">
+                  <a href="/compare/au-iptv-vs-aussie-iptv/" class="text-xs text-[#34D399] hover:underline">Full Comparison &rarr;</a>
+                </td>
               </tr>
-              <!-- Generic Competitor 3 -->
               <tr>
-                <td class="py-4 px-6 text-gray-300">Xtreme TV Australia</td>
-                <td class="py-4 px-6 text-gray-400">50 FPS</td>
-                <td class="py-4 px-6 text-gray-400">London Ingest</td>
-                <td class="py-4 px-6 text-gray-400">$140 AUD / yr</td>
-                <td class="py-4 px-6 text-right text-gray-400">3.7 / 5.0</td>
+                <td class="py-4 px-5 text-gray-200 font-semibold">Xtreme TV Australia</td>
+                <td class="py-4 px-5 text-gray-400">50 FPS</td>
+                <td class="py-4 px-5 text-gray-400">London Ingest</td>
+                <td class="py-4 px-5 text-gray-400">$130–$150 AUD / yr</td>
+                <td class="py-4 px-5 text-gray-400">3.7 / 5</td>
+                <td class="py-4 px-5 text-right">
+                  <a href="/compare/au-iptv-vs-xtreme-tv-australia/" class="text-xs text-[#34D399] hover:underline">Full Comparison &rarr;</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 text-gray-200 font-semibold">Traditional Aussie Cable</td>
+                <td class="py-4 px-5 text-gray-400">50 FPS (Box Required)</td>
+                <td class="py-4 px-5 text-gray-400">Satellite / Coax</td>
+                <td class="py-4 px-5 text-red-400">$1,200–$1,680 AUD / yr</td>
+                <td class="py-4 px-5 text-gray-400">3.2 / 5</td>
+                <td class="py-4 px-5 text-right">
+                  <a href="/compare/au-iptv-vs-traditional-cable/" class="text-xs text-[#34D399] hover:underline">Full Comparison &rarr;</a>
+                </td>
               </tr>
             </tbody>
           </table>
         </div>
-
-        <div class="mt-8 text-center">
-          <p class="text-xs text-gray-400">
-            * Benchmark criteria: 4K video bitrates, peak matchday buffer latency, customer support speed via WhatsApp, and value per dollar.
-          </p>
-        </div>
-
       </div>
     </section>
 
-    <!-- 2. Feature Grid -->
-    <FeatureGrid />
+    <!-- Testing Methodology & Scoring Rubric -->
+    <section class="py-14 bg-[#060609]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+          <div class="bg-[#0D0D14] rounded-2xl p-7 border border-white/[0.08]">
+            <h2 class="text-xl font-black text-white mb-4 flex items-center gap-2">
+              <Gauge class="w-5 h-5 text-[#34D399]" />
+              <span>How We Score the Best IPTV Services</span>
+            </h2>
+            <p class="text-gray-300 text-sm leading-relaxed mb-5">
+              Marketing claims mean nothing when the screen freezes in the 78th minute of State of Origin. Every provider was scored across four real-world Australian network metrics:
+            </p>
+            <ul class="space-y-3 text-sm text-gray-300">
+              <li class="flex items-start gap-2.5"><CheckCircle2 class="w-4 h-4 text-[#10B981] shrink-0 mt-1" /> <span><strong class="text-white">Peak-Hour Buffer Rate (35%):</strong> Packet drops and stalls recorded during Friday/Saturday 7:30–10:30 PM AEST on Telstra &amp; Aussie Broadband NBN 50.</span></li>
+              <li class="flex items-start gap-2.5"><CheckCircle2 class="w-4 h-4 text-[#10B981] shrink-0 mt-1" /> <span><strong class="text-white">True Frame Rate &amp; Bitrate (25%):</strong> Verified 50/60FPS HEVC sports feeds vs. upscaled 25FPS streams that judder during fast AFL kicks.</span></li>
+              <li class="flex items-start gap-2.5"><CheckCircle2 class="w-4 h-4 text-[#10B981] shrink-0 mt-1" /> <span><strong class="text-white">Australian EPG &amp; Catch-Up (20%):</strong> Accuracy of AEST/AWST listings and reliability of 7-day replay for European football.</span></li>
+              <li class="flex items-start gap-2.5"><CheckCircle2 class="w-4 h-4 text-[#10B981] shrink-0 mt-1" /> <span><strong class="text-white">AUD Value &amp; Support Speed (20%):</strong> Total annual cost in AUD, multi-connection support, and real WhatsApp ticket turnaround.</span></li>
+            </ul>
+          </div>
 
-    <!-- 3. Interactive Pricing Cards -->
-    <PricingCard />
+          <div class="bg-[#0D0D14] rounded-2xl p-7 border border-white/[0.08]">
+            <h2 class="text-xl font-black text-white mb-4 flex items-center gap-2">
+              <AlertTriangle class="w-5 h-5 text-[#FDE047]" />
+              <span>5 Red Flags to Avoid When Buying IPTV</span>
+            </h2>
+            <p class="text-gray-300 text-sm leading-relaxed mb-5">
+              Before entering your card details on any IPTV website, watch out for these five common traps affecting Australian buyers:
+            </p>
+            <ol class="space-y-3 text-sm text-gray-300 list-decimal list-inside">
+              <li><strong class="text-white">No 24-hour free trial offered:</strong> Reputable services let you test stream stability on your own NBN before committing.</li>
+              <li><strong class="text-white">USD-only hidden FX pricing:</strong> Watch for overseas checkout pages that quietly convert to $150+ AUD after foreign fees.</li>
+              <li><strong class="text-white">Email-only ticket support:</strong> If a channel switches before kickoff, waiting 48 hours for an email reply ruins game night.</li>
+              <li><strong class="text-white">No domestic CDN/edge routing:</strong> Servers exclusively in Europe or North America struggle with 200ms+ ping from Australia.</li>
+              <li><strong class="text-white">Public "free M3U" links resold as paid:</strong> Free playlists die within hours — read our <a href="/guides/free-iptv-m3u-australia-vs-paid/" class="text-[#34D399] underline">Australia M3U vs Paid IPTV guide</a>.</li>
+            </ol>
+          </div>
+        </div>
 
-    <!-- 5. Referral Banner (15% commission) -->
-    <ReferralBanner />
+        <!-- Internal Next Steps -->
+        <div class="bg-[#0D0D14] rounded-2xl p-6 border border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <h3 class="text-lg font-bold text-white">Ready to compare plans or check device setup?</h3>
+            <p class="text-xs sm:text-sm text-gray-400">Explore our AUD subscription tiers or read our Fire Stick and Smart TV setup guides.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="/iptv-services/" class="px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-white text-xs font-bold border border-white/[0.1]">Explore IPTV Services</a>
+            <a href="/guides/best-iptv-fire-stick-australia/" class="px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-white text-xs font-bold border border-white/[0.1]">Fire Stick Setup Guide</a>
+            <a href="/iptv-subscription/" class="px-4 py-2.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-bold">View Subscriptions</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <!-- 6. Verified Australian Customer Reviews -->
-    <UserReviewsSection />
+    <FAQSection
+      items={bestIptvFaqs}
+      headingPrefix="Best IPTV Australia"
+      headingHighlight="Buyer FAQs"
+      subheading="Straight answers on how to pick a reliable Australian IPTV provider without buffering or hidden fees."
+    />
 
-    <!-- 7. 3-Step Setup Process -->
-    <ProcessSteps />
-
-    <!-- 8. Supported Devices Matrix -->
-    <SupportedDevices />
-
-    <!-- 9. Major Aussie Metro Cities Covered -->
-    <CitiesList />
-
-    <!-- 10. Direct Contact Form -->
-    <ContactForm />
-
-    <!-- 11. Frequently Asked Questions -->
-    <FAQSection />
-
-    <!-- 12. Final High-Conversion CTA Banner -->
     <CTASection />
   </main>
 
-  <!-- Global Footer -->
   <Footer />
-
-  <!-- Conversion & Retention Boosters -->
-  <ExitPopup />
-  <SocialPopup />
-  <GroupsPopup />
   <FloatingWhatsApp />
 </Layout>

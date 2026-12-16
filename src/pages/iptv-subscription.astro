@@ -1,0 +1,175 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import PricingCard from '../components/PricingCard.astro';
+import FAQSection from '../components/FAQSection.astro';
+import CTASection from '../components/CTASection.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+
+import {
+  Crown,
+  Gift,
+  ShieldCheck,
+  Zap,
+  CheckCircle2,
+  ArrowRight,
+  MessageCircle,
+  CreditCard
+} from 'lucide-astro';
+
+const currentYear = new Date().getFullYear();
+const whatsapp12mUrl = "https://wa.me/213550592200?text=G%27day%21+I+want+to+order+the+12-Month+AU+IPTV+Subscription+%28%2490+AUD%29+with+Free+Premium+Player.";
+
+const subscriptionFaqs = [
+  {
+    question: "How much does an AU IPTV subscription cost in Australia?",
+    answer: "AU IPTV subscriptions are billed in transparent Australian Dollars (AUD) with zero lock-in contracts: 1 Month is $13 AUD, 3 Months is $33 AUD, 6 Months is $50 AUD (includes free Premium Player), and our bestseller 12-Month Pass is $90 AUD (~$7.50/mo, includes free Premium Player + 2 simultaneous connections)."
+  },
+  {
+    question: "How fast do I receive my IPTV subscription login details?",
+    answer: "Delivery is automated and typically arrives within 2 minutes via WhatsApp and email. You receive your Xtream Codes login, M3U playlist URL, EPG link, and step-by-step instructions for your exact device."
+  },
+  {
+    question: "Does the IPTV subscription auto-renew without my permission?",
+    answer: "No. Every AU IPTV pass is strictly prepaid with zero surprise recurring charges. Before your pass expires, we send a friendly reminder so you can choose whether to renew."
+  },
+  {
+    question: "Can I test the service before buying a 6-month or 12-month subscription?",
+    answer: "Yes! Message our WhatsApp team anytime to claim a free 24-hour trial on your Smart TV, Fire Stick, or phone so you can verify 4K stream quality on your home NBN first."
+  },
+  {
+    question: "What payment methods are accepted for Australian IPTV subscriptions?",
+    answer: "We accept Visa, Mastercard, PayPal, Apple Pay, Afterpay / Zip, and Cryptocurrency (USDT/BTC) with encrypted 256-bit checkout and a 24-hour satisfaction guarantee."
+  }
+];
+---
+
+<Layout
+  title={`IPTV Subscription Australia (${currentYear}) — Flexible AUD Plans from $7.50/mo`}
+  description={`Choose your AU IPTV subscription in AUD: 1-Month ($13), 3-Month ($33), 6-Month ($50), or 12-Month Pass ($90 + Free Premium Player & 2 Screens). Instant 2-min activation.`}
+  keywords={[
+    'iptv subscription',
+    'iptv subscription australia',
+    'au iptv 12 months',
+    'iptv plans australia',
+    'cheap iptv subscription australia',
+    'buy iptv australia',
+    `iptv pass australia ${currentYear}`
+  ]}
+  canonicalURL="https://au-iptv.net/iptv-subscription/"
+  includeProductSchema={true}
+>
+  <StickyHeader currentPath="/iptv-subscription/" />
+
+  <main id="main-content" class="flex-1 flex flex-col">
+    <!-- Subscription Hero -->
+    <section class="relative pt-14 pb-10 bg-gradient-to-b from-[#060609] via-[#0B0D14] to-[#060609] border-b border-white/[0.06]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#059669]/15 border border-[#059669]/35 text-[#34D399] text-xs font-bold uppercase tracking-wider mb-5">
+          <Crown class="w-3.5 h-3.5 text-[#FDE047]" />
+          <span>Fixed AUD Pricing · Zero Lock-In Contracts</span>
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight mb-5">
+          IPTV Subscription Australia — Simple AUD Plans With Instant Activation
+        </h1>
+        <p class="text-gray-300 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed mb-6">
+          Pick the <strong>IPTV subscription</strong> length that fits your household. Every pass unlocks all live Australian &amp; international 4K channels, NRL, AFL, Cricket, Premier League, PPV events, 7-day catch-up, and Anti-Freeze 9.8™ domestic routing.
+        </p>
+        <div class="inline-flex flex-wrap items-center justify-center gap-4 text-xs text-gray-300">
+          <span class="flex items-center gap-1.5"><Zap class="w-4 h-4 text-[#FDE047]" /> 2-Min WhatsApp &amp; Email Delivery</span>
+          <span class="flex items-center gap-1.5"><Gift class="w-4 h-4 text-[#34D399]" /> Free Premium Player on 6M &amp; 12M Plans</span>
+          <span class="flex items-center gap-1.5"><ShieldCheck class="w-4 h-4 text-[#10B981]" /> 24-Hour Refund Guarantee</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Interactive Pricing Grid -->
+    <PricingCard />
+
+    <!-- Bestseller 12-Month Breakdown & Onboarding Timeline -->
+    <section class="py-14 bg-[#090A10] border-y border-white/[0.06]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#059669]/20 text-[#34D399] text-xs font-bold uppercase tracking-wider border border-[#059669]/35">
+              <Gift class="w-3.5 h-3.5 text-[#FDE047]" /> Best Value Across Australia
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">
+              Why 78% of Aussies Choose the 12-Month Pass ($90 AUD)
+            </h2>
+            <p class="text-gray-300 text-sm leading-relaxed">
+              At just <strong>~$7.50 AUD per month</strong>, the 12-Month Subscription covers a full calendar year of NRL, AFL, Summer Ashes/Big Bash Cricket, and Premier League — plus two major bonuses not available on monthly passes:
+            </p>
+            <ul class="space-y-2.5 text-sm text-gray-300">
+              <li class="flex items-start gap-2.5"><CheckCircle2 class="w-4 h-4 text-[#10B981] shrink-0 mt-1" /> <span><strong class="text-white">Free Licensed Premium Player ($35 AUD value):</strong> Pre-activated fast player for Fire Stick, Android TV &amp; Smart TVs.</span></li>
+              <li class="flex items-start gap-2.5"><CheckCircle2 class="w-4 h-4 text-[#10B981] shrink-0 mt-1" /> <span><strong class="text-white">2 Simultaneous Screens Included:</strong> Watch live footy in the lounge while another family member watches movies in the bedroom.</span></li>
+              <li class="flex items-start gap-2.5"><CheckCircle2 class="w-4 h-4 text-[#10B981] shrink-0 mt-1" /> <span><strong class="text-white">Priority AEST Support &amp; Bouquet Filtering:</strong> Optional custom channel cleanup on request.</span></li>
+            </ul>
+            <div class="pt-2">
+              <a
+                href={whatsapp12mUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#059669] to-[#047857] text-white font-bold text-sm uppercase tracking-wider shadow-[0_0_25px_rgba(5,150,105,0.4)] hover:scale-[1.02] transition-all"
+              >
+                <MessageCircle class="w-4 h-4 text-[#FDE047]" />
+                <span>Activate 12-Month Pass ($90 AUD)</span>
+                <ArrowRight class="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-[#0D0D14] rounded-3xl p-7 border border-white/[0.08] space-y-5">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+              <CreditCard class="w-5 h-5 text-[#34D399]" />
+              <span>What Happens After You Subscribe</span>
+            </h3>
+            <div class="space-y-4 text-sm">
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full bg-[#059669]/25 border border-[#059669]/40 text-[#34D399] font-black text-xs flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <strong class="text-white block">Select Your Plan &amp; Pay Securely in AUD</strong>
+                  <p class="text-gray-400 text-xs mt-0.5">Visa, Mastercard, PayPal, Apple Pay, Afterpay/Zip, or Crypto with zero recurring traps.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full bg-[#059669]/25 border border-[#059669]/40 text-[#34D399] font-black text-xs flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <strong class="text-white block">Receive Instant Credentials (Under 2 Minutes)</strong>
+                  <p class="text-gray-400 text-xs mt-0.5">Your private Xtream Codes &amp; M3U URL arrive on WhatsApp and email with device walkthroughs.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full bg-[#059669]/25 border border-[#059669]/40 text-[#34D399] font-black text-xs flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <strong class="text-white block">Log In &amp; Stream in 4K 60FPS</strong>
+                  <p class="text-gray-400 text-xs mt-0.5">Need help installing on your Fire Stick or Smart TV? Our team walks you through live on WhatsApp.</p>
+                </div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-white/[0.06] flex flex-wrap gap-3 text-xs">
+              <a href="/guides/iptv-setup-guide-australia/" class="text-[#34D399] font-bold hover:underline">TV &amp; Device Setup Guide &rarr;</a>
+              <span class="text-gray-600">•</span>
+              <a href="/refund/" class="text-gray-300 hover:text-white hover:underline">Read 24h Refund Policy</a>
+              <span class="text-gray-600">•</span>
+              <a href="/iptv-services/" class="text-[#34D399] font-bold hover:underline">Explore Service Specs</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <FAQSection
+      items={subscriptionFaqs}
+      headingPrefix="IPTV Subscription"
+      headingHighlight="Pricing & Billing FAQs"
+      subheading="Everything you need to know about AUD pricing, instant delivery, multi-device connections, and refunds."
+    />
+
+    <CTASection />
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+</Layout>

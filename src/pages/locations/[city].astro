@@ -1,27 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import StickyHeader from '../../components/StickyHeader.astro';
-import Hero from '../../components/Hero.astro';
-import FeatureGrid from '../../components/FeatureGrid.astro';
-import PricingCard from '../../components/PricingCard.astro';
-import ReferralBanner from '../../components/ReferralBanner.astro';
-import UserReviewsSection from '../../components/UserReviewsSection.astro';
-import ProcessSteps from '../../components/ProcessSteps.astro';
-import SupportedDevices from '../../components/SupportedDevices.astro';
-import LiveScores from '../../components/LiveScores.astro';
-import CitiesList from '../../components/CitiesList.astro';
-import ContactForm from '../../components/ContactForm.astro';
 import FAQSection from '../../components/FAQSection.astro';
 import CTASection from '../../components/CTASection.astro';
 import Footer from '../../components/Footer.astro';
-
-// Interactive Conversion & Retention Popups (24h localStorage Capped)
-import ExitPopup from '../../components/ExitPopup.astro';
-import SocialPopup from '../../components/SocialPopup.astro';
-import GroupsPopup from '../../components/GroupsPopup.astro';
 import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
 
-import { Wifi, Server, Zap, ShieldCheck, MapPin, CheckCircle2, ArrowRight } from 'lucide-astro';
+import { Wifi, Server, Zap, ShieldCheck, MapPin, CheckCircle2, ArrowRight, MessageCircle } from 'lucide-astro';
 
 export async function getStaticPaths() {
   const cities = [
@@ -30,293 +15,314 @@ export async function getStaticPaths() {
       slug: "sydney",
       state: "New South Wales",
       stateCode: "NSW",
+      timezone: "AEST / AEDT (UTC+10/+11)",
       population: "5.3 Million",
       poi: "Sydney Central & Chatswood NBN Interconnect",
       latency: "< 12ms",
-      headline: "AU IPTV Sydney — Premier 4K/8K Streaming in NSW",
-      sportsHighlight: "NRL Premiership, State of Origin, English Premier League & Sydney Derby",
-      localNbnNode: "Sydney Core Equinix & Central NBN PoP",
-      description: "Stream live NRL, Premier League, AFL & international entertainment in Sydney, NSW with AU IPTV. 12ms low latency servers connected directly to Sydney NBN nodes. Instant 2-min activation."
+      localIsps: "Telstra, Optus, Aussie Broadband, TPG & Exetel across Greater Sydney, Parramatta & Northern Beaches",
+      sportsHighlight: "NRL Premiership, NSW Blues State of Origin, Sydney Swans AFL, Sydney FC & Premier League",
+      stadiums: "Accor Stadium, Allianz Stadium & SCG",
+      localNbnNode: "Sydney Core Equinix SY4 & Central NBN PoP",
+      localNote: "Sydney sits directly on Australia's primary international subsea cable landings and Equinix SY4 peering fabric, giving Greater Sydney, Western Sydney, and Wollongong households our lowest latency nationwide (<12ms).",
+      description: "Best IPTV Sydney (NSW) service: Stream live NRL, State of Origin, AFL & 4K TV over Sydney Equinix NBN edge servers (<12ms ping). Free 24h trial & 2-min activation."
     },
     {
       name: "Melbourne",
       slug: "melbourne",
       state: "Victoria",
       stateCode: "VIC",
+      timezone: "AEST / AEDT (UTC+10/+11)",
       population: "5.1 Million",
       poi: "Melbourne Docklands & Port Melbourne NBN PoP",
       latency: "< 14ms",
-      headline: "AU IPTV Melbourne — Victoria's #1 4K Sports & TV Service",
-      sportsHighlight: "AFL Grand Final, Australian Open Tennis at Melbourne Park, F1 Grand Prix & Boxing Day Test",
-      localNbnNode: "Melbourne Docklands Edge & NextDC PoP",
-      description: "Watch AFL, Australian Open, F1 Grand Prix & global entertainment in Melbourne, VIC with AU IPTV. Connected to Melbourne Docklands edge servers. Instant 2-min activation."
+      localIsps: "Aussie Broadband, Superloop, Telstra, Optus & Leaptel across Inner Melbourne, Geelong & Mornington",
+      sportsHighlight: "AFL Premiership & Grand Final, Australian Open Tennis, Formula 1 Melbourne Grand Prix & Boxing Day Test",
+      stadiums: "MCG, Marvel Stadium & Melbourne Park",
+      localNbnNode: "Melbourne Docklands Edge & NextDC M1 PoP",
+      localNote: "Melbourne households face some of the heaviest Friday-night NBN congestion during AFL season. Our direct NextDC M1 and Docklands edge caching keeps 4K 60FPS footy streams rock-steady from Geelong to the Eastern Suburbs.",
+      description: "Best IPTV Melbourne (VIC) service: Watch live AFL, Australian Open, F1 Grand Prix & 4K TV via Melbourne Docklands NBN edge servers (<14ms). Instant 2-min activation."
     },
     {
       name: "Brisbane",
       slug: "brisbane",
       state: "Queensland",
       stateCode: "QLD",
+      timezone: "AEST (UTC+10 year-round)",
       population: "2.6 Million",
       poi: "Brisbane Fortitude Valley & Woolloongabba Node",
       latency: "< 18ms",
-      headline: "AU IPTV Brisbane — Ultra-HD Streaming for Queensland",
-      sportsHighlight: "Brisbane Broncos NRL, Queensland Maroons (State of Origin), Brisbane Lions AFL & The Gabba Cricket",
+      localIsps: "Telstra, Aussie Broadband, Superloop, Optus & Vodafone 5G across Brisbane, Gold Coast & Sunshine Coast",
+      sportsHighlight: "Brisbane Broncos NRL, Queensland Maroons State of Origin, Brisbane Lions AFL & The Gabba Cricket",
+      stadiums: "Suncorp Stadium & The Gabba",
       localNbnNode: "Brisbane Fortitude Node & Brisbane IX",
-      description: "Stream Broncos NRL, State of Origin, Brisbane Lions & international channels in Brisbane, QLD. Dedicated Queensland NBN caching servers. Instant 2-min activation."
+      localNote: "From Brisbane CBD to the Gold Coast and Sunshine Coast, South East Queensland viewers get direct Brisbane IX peering with automatic AEST EPG alignment — no daylight-savings timezone headaches.",
+      description: "Best IPTV Brisbane (QLD) service: Stream Broncos NRL, Maroons State of Origin, Brisbane Lions & 4K TV via Queensland NBN servers (<18ms). Free 24h trial available."
     },
     {
       name: "Perth",
       slug: "perth",
       state: "Western Australia",
       stateCode: "WA",
+      timezone: "AWST (UTC+8)",
       population: "2.2 Million",
       poi: "Perth Wellington & Cannington Western Gateway",
       latency: "< 24ms",
-      headline: "AU IPTV Perth — Low-Latency 4K Streaming in Western Australia",
-      sportsHighlight: "West Coast Eagles & Fremantle Dockers AFL, Western Force Super Rugby & International Cricket",
+      localIsps: "Pentanet, Aussie Broadband, Telstra, NodeOne & Superloop across Perth Metro, Fremantle & Mandurah",
+      sportsHighlight: "West Coast Eagles & Fremantle Dockers AFL, Western Force Super Rugby, Perth Scorchers BBL & EPL",
+      stadiums: "Optus Stadium & WACA Ground",
       localNbnNode: "Perth Western Edge & Vocus Datacenter",
-      description: "Watch AFL, Premier League, Super Rugby & international cinema in Perth, WA with AU IPTV. Direct Western Australia transit nodes overcome distance buffering. Instant 2-min activation."
+      localNote: "Western Australia often suffers 60–90ms round-trips on east-coast-only services. AU IPTV routes Perth and WA viewers through our dedicated Perth gateway — plus AWST timezones mean UK Premier League games kick off in prime evening viewing!",
+      description: "Best IPTV Perth (WA) service: Watch West Coast Eagles, Fremantle Dockers, Premier League & 4K TV via dedicated Perth Western Edge servers (<24ms). 2-min setup."
     },
     {
       name: "Adelaide",
       slug: "adelaide",
       state: "South Australia",
       stateCode: "SA",
+      timezone: "ACST / ACDT (UTC+9:30/+10:30)",
       population: "1.4 Million",
       poi: "Adelaide Riverbank & Waymouth NBN Gateway",
       latency: "< 19ms",
-      headline: "AU IPTV Adelaide — Premier High-Definition Streaming in SA",
-      sportsHighlight: "Adelaide Crows & Port Adelaide Power AFL Showdown, The Ashes at Adelaide Oval & LIV Golf",
+      localIsps: "Aussie Broadband, Telstra, Internode/TPG, Superloop & Optus across Adelaide Metro, Barossa & Glenelg",
+      sportsHighlight: "Adelaide Crows & Port Adelaide AFL Showdown, Day-Night Tests at Adelaide Oval, Gather Round & LIV Golf",
+      stadiums: "Adelaide Oval & Coopers Stadium",
       localNbnNode: "Adelaide Riverbank PoP & Adelaide IX Node",
-      description: "Experience bufferless AFL Showdown, cricket & overseas TV in Adelaide, SA with AU IPTV. Dedicated South Australia NBN edge servers with Anti-Freeze 9.8™. Instant 2-min activation."
+      localNote: "South Australian households enjoy ultra-clean routing via Adelaide IX with accurate ACST 30-minute offset EPG listings, making Gather Round, AFL Showdowns, and Adelaide Oval cricket crisp in native 4K 60FPS.",
+      description: "Best IPTV Adelaide (SA) service: Watch AFL Showdowns, Adelaide Oval Cricket & 4K TV via South Australia NBN edge servers (<19ms) with Anti-Freeze 9.8™."
     }
   ];
 
   return cities.map((city) => ({
     params: { city: city.slug },
-    props: { city }
+    props: { city, allCities: cities }
   }));
 }
 
-const { city } = Astro.props;
+const { city, allCities } = Astro.props;
 const currentYear = new Date().getFullYear();
+const otherCities = allCities.filter((c) => c.slug !== city.slug);
+const pageUrl = `https://au-iptv.net/locations/${city.slug}/`;
+const whatsappCityUrl = `https://wa.me/213550592200?text=${encodeURIComponent(`G'day! I am in ${city.name} (${city.stateCode}) and would like to test the free 24h AU IPTV trial.`)}`;
 
-// Localized LocalBusiness JSON-LD Schema
-const localBusinessSchema = {
+// Policy-Compliant Service Schema (Replaces non-physical LocalBusiness schema)
+const cityServiceSchema = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": `https://au-iptv.net/locations/${city.slug}#localbusiness`,
-  "name": `AU IPTV ${city.name}`,
-  "image": "https://au-iptv.net/images/og-banner.webp",
-  "url": `https://au-iptv.net/locations/${city.slug}`,
-  "telephone": "+213-550-592200",
-  "email": "contact@au-iptv.net",
-  "priceRange": "$13 - $90 AUD",
-  "currenciesAccepted": "AUD",
-  "paymentAccepted": "Credit Card, Debit Card, Crypto",
+  "@type": "Service",
+  "@id": `${pageUrl}#service`,
+  "name": `AU IPTV ${city.name} — 4K IPTV Service (${city.stateCode})`,
+  "serviceType": "IPTV Streaming Service",
+  "description": city.description,
+  "url": pageUrl,
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://au-iptv.net/#organization",
+    "name": "AU IPTV"
+  },
   "areaServed": {
     "@type": "City",
     "name": city.name,
     "containedInPlace": {
       "@type": "AdministrativeArea",
-      "name": city.state
+      "name": city.state,
+      "containedInPlace": {
+        "@type": "Country",
+        "name": "Australia"
+      }
     }
   },
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": city.name,
-    "addressRegion": city.stateCode,
-    "addressCountry": "AU"
-  },
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": [
-      "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
-    ],
-    "opens": "00:00",
-    "closes": "23:59"
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.92",
-    "reviewCount": "1840",
-    "bestRating": "5.0",
-    "worstRating": "1.0"
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "AUD",
+    "lowPrice": "13.00",
+    "highPrice": "90.00",
+    "url": "https://au-iptv.net/iptv-subscription/"
   }
 };
+
+const cityFaqs = [
+  {
+    question: `What is the average IPTV latency in ${city.name}, ${city.stateCode}?`,
+    answer: `AU IPTV connects ${city.name} households through ${city.localNbnNode}, maintaining an average round-trip latency of ${city.latency} with zero trans-Pacific hops during peak evening sports.`
+  },
+  {
+    question: `Which ${city.name} NBN providers work with AU IPTV?`,
+    answer: `AU IPTV is verified across ${city.localIsps}. Anti-Freeze 9.8™ encrypted transport prevents evening bandwidth throttling without needing an extra VPN subscription.`
+  },
+  {
+    question: `Can I watch ${city.name} local teams and national sports live in 4K?`,
+    answer: `Yes! Every match including ${city.sportsHighlight} streams in native 50/60FPS HD & 4K, alongside all local ${city.stateCode} free-to-air channels synchronized to ${city.timezone}.`
+  },
+  {
+    question: `How much does an IPTV subscription cost in ${city.name}?`,
+    answer: `All Australian plans use fixed AUD pricing: $13 AUD (1 month), $33 AUD (3 months), $50 AUD (6 months + free Premium Player), or $90 AUD (12 months + free Premium Player + 2 screens).`
+  }
+];
 ---
 
 <Layout
-  title={`AU IPTV ${city.name} ${currentYear} — Best IPTV Service in ${city.name}, ${city.stateCode} | 4K & Anti-Freeze 9.8™`}
+  title={`IPTV ${city.name} (${currentYear}) — Best 4K IPTV Service in ${city.name}, ${city.stateCode}`}
   description={city.description}
   keywords={[
-    `au iptv ${city.slug}`,
     `iptv ${city.slug}`,
+    `au iptv ${city.slug}`,
     `best iptv ${city.slug}`,
-    `iptv ${city.name.toLowerCase()}`,
+    `iptv ${city.state.toLowerCase()}`,
     `iptv australia`,
-    `iptv for australia`,
-    `cheap iptv ${city.slug}`,
-    `iptv ${city.state.toLowerCase()}`
+    `cheap iptv ${city.slug}`
   ]}
-  canonicalURL={`https://au-iptv.net/locations/${city.slug}/`}
-  schema={localBusinessSchema}
+  canonicalURL={pageUrl}
+  schema={cityServiceSchema}
 >
-  <!-- Sticky Global Navigation -->
-  <StickyHeader currentPath={`/locations/${city.slug}`} />
+  <StickyHeader currentPath={`/locations/${city.slug}/`} />
 
   <main id="main-content" class="flex-1 flex flex-col">
-    <!-- 1. Localized Hero Section -->
-    <Hero
-      cityName={city.name}
-      subheadline={`Experience the premier AU IPTV streaming service in ${city.name} (${city.stateCode}) without locked contracts or expensive cable boxes. Enjoy live 4K 60FPS sports like ${city.sportsHighlight}, backed by Anti-Freeze 9.8™ technology and direct connection to the ${city.localNbnNode}.`}
-    />
+    <!-- Focused City Hero -->
+    <section class="relative pt-14 pb-16 bg-gradient-to-b from-[#060609] via-[#0B0D14] to-[#060609] border-b border-white/[0.06]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#059669]/15 border border-[#059669]/35 text-[#34D399] text-xs font-bold uppercase tracking-wider mb-5">
+          <MapPin class="w-3.5 h-3.5 text-[#FDE047]" />
+          <span>{city.name}, {city.state} ({city.stateCode}) · {city.latency} Local Ping</span>
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight mb-5">
+          IPTV {city.name} — Premier 4K Sports &amp; Live TV in {city.stateCode}
+        </h1>
+        <p class="text-gray-300 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed mb-8">
+          {city.localNote} Stream {city.sportsHighlight} in native 4K 60FPS with Anti-Freeze 9.8™ and instant 2-minute setup.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href={whatsappCityUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#059669] to-[#047857] text-white font-bold text-sm uppercase tracking-wider shadow-[0_0_25px_rgba(5,150,105,0.4)] hover:scale-[1.02] transition-all border border-[#10B981]/40"
+          >
+            <MessageCircle class="w-4 h-4 text-[#FDE047]" />
+            <span>Request Free 24h {city.name} Trial</span>
+          </a>
+          <a
+            href="/iptv-subscription/"
+            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#0D0D14] hover:bg-[#131320] text-white font-bold text-sm border border-white/[0.12] hover:border-[#059669]/50 transition-all"
+          >
+            <span>View AUD Plans ($13–$90)</span>
+            <ArrowRight class="w-4 h-4 text-[#34D399]" />
+          </a>
+        </div>
+      </div>
+    </section>
 
-    <!-- Real Sports Match Center & Infinite Loop Carousel -->
-    <LiveScores />
-
-    <!-- Local Network & Edge Server Performance Card -->
-    <section class="py-12 bg-[#0B0B12] border-y border-white/[0.06] relative overflow-hidden" aria-label={`Network Performance in ${city.name}`}>
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-[#0D0D14]/90 rounded-2xl p-6 sm:p-8 border border-[#059669]/30 relative shadow-[0_0_30px_rgba(5,150,105,0.1)]">
+    <!-- Local Network & Edge Telemetry -->
+    <section class="py-12 bg-[#0B0B12] border-b border-white/[0.06]" aria-label={`Network Performance in ${city.name}`}>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-[#0D0D14]/90 rounded-2xl p-6 sm:p-8 border border-[#059669]/30">
           <div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
-            
             <div class="md:col-span-1 border-b md:border-b-0 md:border-r border-white/[0.08] pb-4 md:pb-0 md:pr-4">
               <div class="flex items-center gap-2 text-xs font-mono text-[#34D399] uppercase tracking-wider mb-1">
                 <MapPin class="w-4 h-4 text-[#FDE047]" />
-                <span>Local Server Telemetry</span>
+                <span>{city.stateCode} Telemetry</span>
               </div>
-              <h2 class="text-xl sm:text-2xl font-black text-white">
-                {city.name} Node Status
-              </h2>
-              <p class="text-xs text-gray-400 mt-1">
-                Direct peering with {city.stateCode} NBN POI facilities
-              </p>
+              <h2 class="text-xl font-black text-white">{city.name} Edge Node</h2>
+              <p class="text-xs text-gray-400 mt-1">Timezone: {city.timezone}</p>
             </div>
 
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-xl bg-[#059669]/15 border border-[#059669]/40 flex items-center justify-center text-[#34D399] shrink-0">
-                <Wifi class="w-6 h-6" />
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-[#059669]/15 border border-[#059669]/40 flex items-center justify-center text-[#34D399] shrink-0">
+                <Wifi class="w-5 h-5" />
               </div>
               <div>
-                <span class="text-xs text-gray-400 block font-medium">Average Round-Trip Latency</span>
-                <span class="text-2xl font-black text-white font-mono">{city.latency}</span>
-                <span class="text-[11px] text-[#34D399] block font-semibold">Zero ISP Throttling</span>
+                <span class="text-xs text-gray-400 block">Avg. Round-Trip Ping</span>
+                <span class="text-xl font-black text-white font-mono">{city.latency}</span>
               </div>
             </div>
 
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-xl bg-[#059669]/15 border border-[#059669]/40 flex items-center justify-center text-[#34D399] shrink-0">
-                <Server class="w-6 h-6" />
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-[#059669]/15 border border-[#059669]/40 flex items-center justify-center text-[#34D399] shrink-0">
+                <Server class="w-5 h-5" />
               </div>
               <div>
-                <span class="text-xs text-gray-400 block font-medium">Dedicated Routing Gateway</span>
-                <span class="text-sm font-bold text-white block truncate">{city.localNbnNode}</span>
-                <span class="text-[11px] text-gray-400 block">Tier-4 Australian Datacenter</span>
+                <span class="text-xs text-gray-400 block">Local Routing Hub</span>
+                <span class="text-xs font-bold text-white block">{city.localNbnNode}</span>
               </div>
             </div>
 
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-xl bg-[#D97706]/15 border border-[#D97706]/40 flex items-center justify-center text-[#FDE047] shrink-0">
-                <Zap class="w-6 h-6" />
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-[#D97706]/15 border border-[#D97706]/40 flex items-center justify-center text-[#FDE047] shrink-0">
+                <Zap class="w-5 h-5" />
               </div>
               <div>
-                <span class="text-xs text-gray-400 block font-medium">Anti-Freeze 9.8™ Load Balancer</span>
-                <span class="text-sm font-bold text-white block">99.99% Guaranteed Uptime</span>
-                <span class="text-[11px] text-[#34D399] block font-semibold">High-Demand Match Ready</span>
+                <span class="text-xs text-gray-400 block">Peak Matchday Uptime</span>
+                <span class="text-sm font-bold text-[#34D399] block">99.98% Anti-Freeze 9.8™</span>
               </div>
             </div>
-
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Local Content & Sports Spotlight -->
-    <section class="py-16 md:py-20 bg-[#060609] relative" aria-label={`Streaming Sports in ${city.name}`}>
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
-          <div class="lg:col-span-6 space-y-5">
+    <!-- City-Specific Sports, ISPs & Technical Breakdown -->
+    <section class="py-14 bg-[#060609]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-5">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#059669]/15 border border-[#059669]/30 text-[#34D399] text-xs font-bold uppercase tracking-wider">
               <ShieldCheck class="w-3.5 h-3.5" />
-              <span>Optimized for {city.name} Viewers</span>
+              <span>Engineered for {city.name} Broadband</span>
             </div>
-            <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight leading-tight">
-              Never Miss A Moment in <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#10B981] via-[#FDE047] to-[#D97706]">{city.name}</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+              Why {city.name} Households Switch to AU IPTV
             </h2>
             <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
-              Living in {city.name}, you understand the frustration of streaming blackouts, sudden buffering during clutch penalty kicks, or paying over $100 AUD per month across multiple fragmented subscriptions. AU IPTV solves this with local {city.stateCode} edge nodes engineered specifically for Australian sporting fixtures.
+              Whether you are streaming live from {city.stadiums} or watching international fixtures overnight in {city.timezone}, AU IPTV eliminates the lag and $140+/mo pay-TV fees hitting {city.name} families.
             </p>
             <div class="space-y-3 pt-2">
               <div class="flex items-start gap-3">
                 <CheckCircle2 class="w-5 h-5 text-[#34D399] shrink-0 mt-0.5" />
-                <p class="text-xs sm:text-sm text-gray-300">
-                  <strong class="text-white">Broadcast-Grade Aussie Feeds:</strong> Watch {city.sportsHighlight} with true 50/60 FPS motion smoothness on Smart TVs, Fire Stick, Apple TV, and mobile.
+                <p class="text-sm text-gray-300">
+                  <strong class="text-white">{city.name} Sports Priority:</strong> Dedicated 60FPS feeds for {city.sportsHighlight}.
                 </p>
               </div>
               <div class="flex items-start gap-3">
                 <CheckCircle2 class="w-5 h-5 text-[#34D399] shrink-0 mt-0.5" />
-                <p class="text-xs sm:text-sm text-gray-300">
-                  <strong class="text-white">NBN Compatible Across All Telcos:</strong> Tested and verified on all Australian fiber, fixed wireless, and satellite broadband providers with zero throttling.
+                <p class="text-sm text-gray-300">
+                  <strong class="text-white">Verified {city.stateCode} ISP Compatibility:</strong> Tested across {city.localIsps}.
                 </p>
               </div>
               <div class="flex items-start gap-3">
                 <CheckCircle2 class="w-5 h-5 text-[#34D399] shrink-0 mt-0.5" />
-                <p class="text-xs sm:text-sm text-gray-300">
-                  <strong class="text-white">Local AEST Support via WhatsApp:</strong> Live technical setup assistance available directly in Australian timezones (+213 550 592 200).
+                <p class="text-sm text-gray-300">
+                  <strong class="text-white">All Smart Devices Supported:</strong> Runs on Samsung/LG Smart TVs, Fire Stick 4K, Apple TV, Android TV &amp; mobile with 2-minute WhatsApp activation.
                 </p>
               </div>
-            </div>
-            <div class="pt-4">
-              <a
-                href="https://wa.me/213550592200?text=G%27day%21+I+am+in+${city.name}+and+would+like+to+test+the+free+24h+trial."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#059669] to-[#10B981] hover:from-[#047857] hover:to-[#059669] text-white font-bold text-sm shadow-[0_0_25px_rgba(5,150,105,0.4)] transition-all transform hover:-translate-y-0.5"
-              >
-                <span>Request Free 24h {city.name} Trial</span>
-                <ArrowRight class="w-4 h-4" />
-              </a>
             </div>
           </div>
 
-          <div class="lg:col-span-6">
-            <div class="bg-[#0D0D14] rounded-2xl p-6 sm:p-8 border border-white/[0.08] shadow-2xl relative">
-              <div class="flex items-center justify-between pb-4 border-b border-white/[0.08] mb-6">
-                <span class="text-xs font-mono text-gray-400">Target Area: {city.name}, {city.stateCode}</span>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#059669]/15 text-[#34D399] text-xs font-mono font-bold">
-                  <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span> Online
-                </span>
+          <div class="lg:col-span-5">
+            <div class="bg-[#0D0D14] rounded-2xl p-6 border border-white/[0.08] space-y-4">
+              <div class="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+                <span class="text-xs font-mono text-gray-400">Region: {city.name}, {city.stateCode}</span>
+                <span class="text-xs font-mono font-bold text-[#34D399]">● Online</span>
               </div>
-              <div class="space-y-4">
-                <div class="flex justify-between items-center text-xs py-2 border-b border-white/[0.04]">
-                  <span class="text-gray-400">Metropolitan Population:</span>
+              <div class="space-y-3 text-xs">
+                <div class="flex justify-between py-1.5 border-b border-white/[0.04]">
+                  <span class="text-gray-400">Metro Coverage:</span>
                   <span class="text-white font-bold">{city.population}</span>
                 </div>
-                <div class="flex justify-between items-center text-xs py-2 border-b border-white/[0.04]">
-                  <span class="text-gray-400">Primary Optical Interconnect:</span>
-                  <span class="text-white font-bold text-right truncate max-w-[220px]">{city.poi}</span>
+                <div class="flex justify-between py-1.5 border-b border-white/[0.04]">
+                  <span class="text-gray-400">NBN Interconnect:</span>
+                  <span class="text-white font-bold text-right max-w-[200px]">{city.poi}</span>
                 </div>
-                <div class="flex justify-between items-center text-xs py-2 border-b border-white/[0.04]">
-                  <span class="text-gray-400">Supported Resolution:</span>
-                  <span class="text-[#34D399] font-bold">Ultra HD 4K & 8K HDR (60 FPS)</span>
+                <div class="flex justify-between py-1.5 border-b border-white/[0.04]">
+                  <span class="text-gray-400">Video Quality:</span>
+                  <span class="text-[#34D399] font-bold">4K / 8K UHD (60 FPS)</span>
                 </div>
-                <div class="flex justify-between items-center text-xs py-2 border-b border-white/[0.04]">
-                  <span class="text-gray-400">Simultaneous Connections:</span>
-                  <span class="text-[#FDE047] font-bold">Up to 2 Screens (12M Plan)</span>
-                </div>
-                <div class="flex justify-between items-center text-xs py-2">
-                  <span class="text-gray-400">Customer Satisfaction in {city.name}:</span>
-                  <span class="text-white font-bold">4.92 / 5.0 (99.4% Positive)</span>
+                <div class="flex justify-between py-1.5">
+                  <span class="text-gray-400">12-Month Pass:</span>
+                  <span class="text-[#FDE047] font-bold">$90 AUD (2 Screens + Player)</span>
                 </div>
               </div>
-
-              <!-- Local Infrastructure Visual Graphic -->
-              <div class="mt-6 rounded-xl overflow-hidden border border-white/[0.08] shadow-lg">
+              <div class="rounded-xl overflow-hidden border border-white/[0.08]">
                 <img
                   src="/images/guides/nbn-poi-streaming.webp"
-                  alt={`AU IPTV ${city.name} NBN Server Node and Anti-Freeze 9.8 Streaming Infrastructure`}
+                  alt={`AU IPTV ${city.name} NBN PoP streaming infrastructure`}
                   class="w-full h-auto object-cover"
                   loading="lazy"
                   width="1200"
@@ -325,48 +331,38 @@ const localBusinessSchema = {
               </div>
             </div>
           </div>
+        </div>
 
+        <!-- Cross-links to Other Australian Cities & Core Pages -->
+        <div class="mt-12 bg-[#0D0D14] rounded-2xl p-6 border border-white/[0.08]">
+          <h3 class="text-base font-bold text-white mb-4">Other Australian Metro Coverage &amp; Guides</h3>
+          <div class="flex flex-wrap gap-2.5 text-xs">
+            {otherCities.map((c) => (
+              <a
+                href={`/locations/${c.slug}/`}
+                class="px-3.5 py-2 rounded-lg bg-white/[0.04] hover:bg-[#059669]/20 border border-white/[0.08] hover:border-[#059669]/40 text-gray-200 hover:text-white transition-colors"
+              >
+                IPTV {c.name} ({c.stateCode})
+              </a>
+            ))}
+            <a href="/iptv-services/" class="px-3.5 py-2 rounded-lg bg-white/[0.04] hover:bg-[#059669]/20 border border-white/[0.08] text-[#34D399]">IPTV Services Australia</a>
+            <a href="/iptv-subscription/" class="px-3.5 py-2 rounded-lg bg-white/[0.04] hover:bg-[#059669]/20 border border-white/[0.08] text-[#34D399]">IPTV Subscription Plans</a>
+            <a href="/guides/nbn-isp-throttling-iptv-australia/" class="px-3.5 py-2 rounded-lg bg-white/[0.04] hover:bg-[#059669]/20 border border-white/[0.08] text-[#34D399]">NBN Throttling Guide</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Features Grid & Technological Edge -->
-    <FeatureGrid />
+    <FAQSection
+      items={cityFaqs}
+      headingPrefix={`IPTV ${city.name}`}
+      headingHighlight="Local FAQs"
+      subheading={`Answers tailored for ${city.name} (${city.stateCode}) broadband speeds, local sports, and setup.`}
+    />
 
-    <!-- 3. Pricing Cards (12-Month Plan Prominently First) -->
-    <PricingCard />
-
-    <!-- 4. Viral Growth & Referral Rewards Banner -->
-    <ReferralBanner />
-
-    <!-- 5. Real Australian Testimonials & User Reviews -->
-    <UserReviewsSection />
-
-    <!-- 6. 4-Step Setup Process -->
-    <ProcessSteps />
-
-    <!-- 7. Supported Devices & Compatibility -->
-    <SupportedDevices />
-
-    <!-- 8. Australian Cities Directory -->
-    <CitiesList />
-
-    <!-- 10. Direct Contact Channels & Interactive Form -->
-    <ContactForm />
-
-    <!-- 11. FAQ Section with Google FAQPage Schema -->
-    <FAQSection />
-
-    <!-- 12. Bottom High-Urgency Call to Action -->
     <CTASection />
   </main>
 
-  <!-- Global Footer -->
   <Footer />
-
-  <!-- Engagement Popups & Widgets (24h LocalStorage Capped) -->
-  <ExitPopup />
-  <SocialPopup />
-  <GroupsPopup />
   <FloatingWhatsApp />
 </Layout>

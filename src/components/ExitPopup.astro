@@ -179,27 +179,12 @@ const whatsappOfferUrl = "https://wa.me/213550592200?text=G%27day%21+I+saw+the+e
     }, 300);
   }
 
-  // Trigger on desktop exit intent (cursor moves out top of viewport)
+  // Trigger on desktop exit intent only (avoids mobile intrusive interstitial penalty)
   document.addEventListener('mouseleave', (e) => {
-    if (e.clientY <= 12 && isEligible()) {
+    if (window.innerWidth >= 1024 && e.clientY <= 12 && isEligible()) {
       showExitPopup();
     }
   });
-
-  // Trigger on mobile / touch exit intent (rapid scroll up after reaching down the page)
-  let lastScrollY = window.scrollY;
-  let maxScrollReached = 0;
-  window.addEventListener('scroll', () => {
-    const currentScrollY = window.scrollY;
-    if (currentScrollY > maxScrollReached) {
-      maxScrollReached = currentScrollY;
-    }
-    // If user scrolled past 400px, then suddenly scrolls up fast by > 120px towards top
-    if (maxScrollReached > 400 && lastScrollY - currentScrollY > 120 && currentScrollY < 200 && isEligible()) {
-      showExitPopup();
-    }
-    lastScrollY = currentScrollY;
-  }, { passive: true });
 
   // Event Listeners for dismissal
   closeBtn?.addEventListener('click', hideExitPopup);

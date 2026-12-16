@@ -1,0 +1,9 @@
+# AU IPTV (https://au-iptv.net) Robots Policy
+User-agent: *
+Allow: /
+
+# Exclude internal or non-indexable paths
+Disallow: /404/
+
+# Canonical Sitemap
+Sitemap: https://au-iptv.net/sitemap-index.xml

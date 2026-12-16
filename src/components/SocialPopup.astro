@@ -99,15 +99,15 @@ import { CheckCircle2, Tv, X } from 'lucide-astro';
     localStorage.setItem(STORAGE_KEY, Date.now().toString());
   });
 
-  // Cycle notifications every 20-30 seconds if eligible
-  if (isEligible()) {
+  // Desktop/tablet non-intrusive notifications only (keeps mobile viewport clean for SEO/CWV)
+  if (isEligible() && window.innerWidth >= 768) {
     setTimeout(() => {
       showToast(activities[currentIndex]);
       setInterval(() => {
         if (!isEligible()) return;
         currentIndex = (currentIndex + 1) % activities.length;
         showToast(activities[currentIndex]);
-      }, 25000);
-    }, 6000);
+      }, 30000);
+    }, 15000);
   }
 </script>

@@ -124,7 +124,7 @@ const formatYear = (str: string) => str ? str.replace(/\b202[0-9]\b/g, String(cu
                   </div>
 
                   <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-white group-hover:text-[#34D399] transition-colors leading-tight">
-                    <a href={`/guides/${featuredGuide.slug}`}>
+                    <a href={`/guides/${featuredGuide.slug}/`}>
                       {formatYear(featuredGuide.data.title)}
                     </a>
                   </h2>
@@ -135,7 +135,7 @@ const formatYear = (str: string) => str ? str.replace(/\b202[0-9]\b/g, String(cu
 
                   <div class="pt-2 flex items-center gap-4">
                     <a
-                      href={`/guides/${featuredGuide.slug}`}
+                      href={`/guides/${featuredGuide.slug}/`}
                       class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs transition-colors shadow"
                     >
                       <span>Read Full Guide</span>
@@ -197,7 +197,7 @@ const formatYear = (str: string) => str ? str.replace(/\b202[0-9]\b/g, String(cu
                   </div>
 
                   <h3 class="text-xl font-bold text-white group-hover:text-[#34D399] transition-colors leading-snug mb-3">
-                    <a href={`/guides/${guide.slug}`}>
+                    <a href={`/guides/${guide.slug}/`}>
                       {formatYear(guide.data.title)}
                     </a>
                   </h3>
@@ -212,7 +212,7 @@ const formatYear = (str: string) => str ? str.replace(/\b202[0-9]\b/g, String(cu
                     {guide.data.pubDate.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' })}
                   </span>
                   <a
-                    href={`/guides/${guide.slug}`}
+                    href={`/guides/${guide.slug}/`}
                     class="inline-flex items-center gap-1 text-xs font-bold text-[#34D399] group-hover:translate-x-1 transition-transform"
                   >
                     <span>Read Article</span>

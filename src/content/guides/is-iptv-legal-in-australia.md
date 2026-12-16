@@ -2,7 +2,7 @@
 title: "Is IPTV Legal in Australia? The Complete 2026 Technical & Legal Guide"
 description: "Comprehensive 2026 legal and technical breakdown of IPTV in Australia. Understand Copyright Act s115A, ISP blocking, end-user legality, and how to stream safely."
 pubDate: 2026-09-20
-updatedDate: 2026-09-25
+updatedDate: 2026-12-16
 author: "AU IPTV Legal & Engineering Team"
 image: "/images/guides/iptv-legal-australia.webp"
 imageAlt: "Is IPTV Legal in Australia: Regulatory Analysis, Copyright Act Section 115A, and Safe Streaming Infrastructure"
@@ -137,12 +137,12 @@ Furthermore, major Australian ISPs actively throttle heavy video data streams du
 
 ### How AU IPTV Solves These Problems
 
-[AU IPTV](https://au-iptv.net) was built from the ground up for Australian broadband conditions:
+[AU IPTV](https://au-iptv.net/) was built from the ground up for Australian broadband conditions:
 
-- **Anti-Freeze 9.8™ Technology:** Automatically balances load across local Australian transit nodes in Sydney, Melbourne, Brisbane, Perth, and Adelaide.
-- **Built-In Protocol Encryption:** Scrambles media packet headers, preventing ISP deep-packet inspection from identifying and throttling your evening sports feeds.
+- **Anti-Freeze 9.8™ Technology:** Automatically balances load across local Australian transit nodes in [Sydney](https://au-iptv.net/locations/sydney/), [Melbourne](https://au-iptv.net/locations/melbourne/), [Brisbane](https://au-iptv.net/locations/brisbane/), [Perth](https://au-iptv.net/locations/perth/), and [Adelaide](https://au-iptv.net/locations/adelaide/).
+- **Built-In Protocol Encryption:** Scrambles media packet headers, preventing ISP deep-packet inspection from identifying and throttling your evening sports feeds (read our [NBN ISP Throttling Guide](https://au-iptv.net/guides/nbn-isp-throttling-iptv-australia/)).
 - **Ultra-Low Latency:** Domestic peering routes deliver ping times under 15ms on standard NBN 50 and NBN 100 connections.
-- **Transparent Australian Operation:** Honest AUD pricing ($13 to $90 AUD), zero lock-in contracts, and a strict [24-Hour Refund Guarantee](https://au-iptv.net/refund).
+- **Transparent Australian Operation:** Honest AUD pricing ($13 to $90 AUD), zero lock-in contracts, and a strict [24-Hour Refund Guarantee](https://au-iptv.net/refund/).
 
 ---
 
@@ -180,4 +180,4 @@ If you intend to enjoy high-definition television and live sports via IPTV in Au
 
 By selecting an Australian-focused provider with local server infrastructure, transparent AUD billing, and dedicated technical support, you can enjoy broadcast-quality live sport and world cinema while saving upwards of \$1,200 AUD every single year.
 
-Ready to experience high-definition streaming without buffering? [Explore AU IPTV subscription plans](https://au-iptv.net/#pricing) starting at just \$13 AUD, or request a free 24-hour test pass on WhatsApp today.
+Ready to experience high-definition streaming without buffering? [Explore AU IPTV subscription plans](https://au-iptv.net/iptv-subscription/) starting at just $13 AUD, compare our [Australian IPTV services](https://au-iptv.net/iptv-services/), or request a free 24-hour test pass on WhatsApp today.

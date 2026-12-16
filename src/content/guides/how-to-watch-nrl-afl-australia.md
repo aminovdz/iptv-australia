@@ -2,7 +2,7 @@
 title: "IPTV for Australia: How to Watch NRL, AFL & Cricket in 4K (2026 Sports Guide)"
 description: "The complete 2026 Australian sports cord-cutting guide. Learn how to stream NRL, AFL, Cricket, EPL, and UFC in pristine 4K 60FPS with zero buffering on AU IPTV."
 pubDate: 2026-09-22
-updatedDate: 2026-09-25
+updatedDate: 2026-12-16
 author: "AU IPTV Sports Technical Desk"
 image: "/images/guides/watch-nrl-afl-australia.webp"
 imageAlt: "Live Australian NRL and AFL match under cinematic stadium floodlights in uncompressed 4K 60FPS on AU IPTV"
@@ -80,7 +80,7 @@ The explanation lies in Australian telecommunications infrastructure.
 
 ### How Anti-Freeze 9.8™ Solves the Bottleneck
 
-AU IPTV engineers solved this problem by deploying **Anti-Freeze 9.8™** hardware directly within Australian border routers in [Sydney](/locations/sydney), [Melbourne](/locations/melbourne), [Brisbane](/locations/brisbane), [Perth](/locations/perth), and [Adelaide](/locations/adelaide).
+AU IPTV engineers solved this problem by deploying **Anti-Freeze 9.8™** hardware directly within Australian border routers in [Sydney](/locations/sydney/), [Melbourne](/locations/melbourne/), [Brisbane](/locations/brisbane/), [Perth](/locations/perth/), and [Adelaide](/locations/adelaide/).
 
 - **Domestic Australian Peering:** Video data travels directly through domestic fiber exchanges, keeping latency under 15ms.
 - **Protocol Obfuscation:** Packets are encrypted with proprietary packet headers, preventing your Aussie ISP from identifying or throttling your sports stream.
@@ -173,6 +173,6 @@ To ensure your home internet delivers zero buffering during massive sporting eve
 
 You no longer have to pay thousands of dollars each year or juggle half a dozen apps just to support your footy team or watch Test cricket. 
 
-With **AU IPTV**, you get broadcast-grade 4K 60FPS coverage, dedicated Australian Anti-Freeze 9.8™ routing, transparent AUD billing, and live local support on WhatsApp—backed by our ironclad [24-Hour Refund Guarantee](https://au-iptv.net/refund).
+With **AU IPTV**, you get broadcast-grade 4K 60FPS coverage, dedicated Australian Anti-Freeze 9.8™ routing, transparent AUD billing, and live local support on WhatsApp—backed by our ironclad [24-Hour Refund Guarantee](https://au-iptv.net/refund/). You can also check live match schedules in our [IPTV Sports Hub](https://au-iptv.net/iptv-sports/) or compare providers in our [Best IPTV Australia 2026 Review](https://au-iptv.net/best-iptv/).
 
-Ready to watch the big game in crystal-clear 4K? [Choose your AU IPTV plan now](https://au-iptv.net/#pricing) or message our team on WhatsApp for a free 24-hour test pass!
+Ready to watch the big game in crystal-clear 4K? [Choose your AU IPTV subscription plan](https://au-iptv.net/iptv-subscription/) or message our team on WhatsApp for a free 24-hour test pass!
